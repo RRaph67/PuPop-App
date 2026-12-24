@@ -1,5 +1,6 @@
 // GoRouter setup (Batch 3): routes auth + shell navigasi 4 tab.
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pupop/ui/core/widgets/pupop_bottom_nav.dart';
 import 'package:pupop/ui/features/auth/splash_view.dart';
@@ -29,6 +30,12 @@ import 'package:pupop/ui/features/profile/profile_view.dart';
 import 'package:pupop/ui/features/profile/edit_profile_view.dart';
 import 'package:pupop/ui/features/profile/edit_alamat_view.dart';
 import 'package:pupop/ui/features/profile/faq_view.dart';
+import 'package:pupop/ui/features/mitra/mitra_home_view.dart';
+import 'package:pupop/ui/features/mitra/mitra_scan_view.dart';
+import 'package:pupop/ui/features/mitra/mitra_verifikasi_view.dart';
+import 'package:pupop/ui/features/mitra/mitra_detail_transaksi_view.dart';
+import 'package:pupop/data/repositories/app_repositories.dart';
+import 'package:pupop/data/repositories/auth_repository_impl.dart';
 
 final pupopRouter = GoRouter(
   initialLocation: '/splash',
@@ -167,6 +174,27 @@ final pupopRouter = GoRouter(
         transactionId: state.pathParameters['id'] ?? '',
       ),
     ),
+    // Rute Mitra (Batch 5): guard sesi sederhana via hasSessionProvider.
+    GoRoute(
+      path: '/mitra',
+      builder: (context, state) => const MitraSessionGuard(child: MitraHomeView()),
+    ),
+    GoRoute(
+      path: '/mitra/scan-qr',
+      builder: (context, state) => const MitraSessionGuard(child: MitraScanView()),
+    ),
+    GoRoute(
+      path: '/mitra/verifikasi-setor',
+      builder: (context, state) => const MitraSessionGuard(child: MitraVerifikasiSetorView()),
+    ),
+    GoRoute(
+      path: '/detail-transaksi-mitra/:orderId',
+      builder: (context, state) => MitraSessionGuard(
+        child: MitraDetailTransaksiView(
+          orderId: state.pathParameters['orderId'] ?? '',
+        ),
+      ),
+    ),
     GoRoute(
       path: '/edit-profile',
       builder: (context, state) => const EditProfileView(),
@@ -181,3 +209,19 @@ final pupopRouter = GoRouter(
     ),
   ],
 );
+
+// Guard sederhana rute Mitra: tanpa sesi, tampilkan layar login.
+class MitraSessionGuard extends ConsumerWidget {
+  const MitraSessionGuard({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AuthRepositoryImpl authRepository = ref.watch(authRepositoryProvider);
+    if (!authRepository.hasSession || authRepository.role != 'mitra') {
+      return const LoginView();
+    }
+    return child;
+  }
+}

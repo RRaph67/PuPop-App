@@ -61,9 +61,9 @@ class _LoginViewState extends State<LoginView> {
   Widget _buildHeader() {
     return Container(
       width: double.infinity,
-      color: appColor(AppColors.primary),
       padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
+        color: appColor(AppColors.primary),
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppRadius.header),
         ),
