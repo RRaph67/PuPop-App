@@ -35,7 +35,8 @@ import 'package:pupop/ui/features/mitra/mitra_scan_view.dart';
 import 'package:pupop/ui/features/mitra/mitra_verifikasi_view.dart';
 import 'package:pupop/ui/features/mitra/mitra_detail_transaksi_view.dart';
 import 'package:pupop/data/repositories/app_repositories.dart';
-import 'package:pupop/data/repositories/auth_repository_impl.dart';
+// ignore: always_use_package_imports
+import 'package:pupop/domain/repositories/auth_repository.dart';
 
 final pupopRouter = GoRouter(
   initialLocation: '/splash',
@@ -218,7 +219,7 @@ class MitraSessionGuard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AuthRepositoryImpl authRepository = ref.watch(authRepositoryProvider);
+    final AuthRepository authRepository = ref.watch(authRepositoryProvider);
     if (!authRepository.hasSession || authRepository.role != 'mitra') {
       return const LoginView();
     }

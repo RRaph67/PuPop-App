@@ -6,10 +6,11 @@ import 'package:pupop/data/repositories/riwayat_profile_repository_impl.dart';
 import 'package:pupop/data/repositories/setor_repository_impl.dart';
 import 'package:pupop/domain/repositories/penukaran_repository.dart';
 import 'package:pupop/domain/repositories/riwayat_profile_repository.dart';
+import 'package:pupop/domain/repositories/auth_repository.dart';
 import 'package:pupop/domain/repositories/setor_repository.dart';
 
 final authRepositoryProvider =
-    Provider<AuthRepositoryImpl>((ref) => AuthRepositoryImpl());
+    Provider<AuthRepository>((ref) => AuthRepositoryImpl());
 
 final setorRepositoryProvider =
     Provider<SetorRepository>((ref) => SetorRepositoryImpl());

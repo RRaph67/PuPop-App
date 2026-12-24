@@ -1,10 +1,11 @@
 // Uji Batch 6: LocalStorageDataSource, ApiClient, repository impl
-// (auth, setor, penukaran, riwayat) dan guard role rute Mitra.
+// (auth, setor, penukaran, riwayat), round-trip snake_case JSON,
+// dan guard role rute Mitra.
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 // ignore: always_use_package_imports
 import 'package:pupop/data/datasources/local_storage_datasource.dart';
 // ignore: always_use_package_imports
@@ -20,13 +21,13 @@ import 'package:pupop/data/repositories/setor_repository_impl.dart';
 // ignore: always_use_package_imports
 import 'package:pupop/data/services/api_client.dart';
 // ignore: always_use_package_imports
-import 'package:pupop/domain/entities/setor_draft.dart';
+import 'package:pupop/domain/entities/cart_item.dart';
 // ignore: always_use_package_imports
 import 'package:pupop/domain/entities/order_record.dart';
+import 'package:pupop/domain/entities/setor_draft.dart';
 import 'package:pupop/domain/entities/setor_ticket.dart';
 // ignore: always_use_package_imports
 import 'package:pupop/domain/failures/domain_result.dart';
-// ignore: always_use_package_imports
 // ignore: always_use_package_imports
 import 'package:pupop/domain/usecases/setor/confirm_setor_usecase.dart';
 // ignore: always_use_package_imports
@@ -59,6 +60,32 @@ void main() {
     expect(await storage.load('key-1'), isNull);
   });
 
+  test('OrderRecord JSON round trip memakai key snake_case', () {
+    final order = OrderRecord(
+      id: 'order-1',
+      number: '#PKR-1',
+      status: 'Sudah Diterima',
+      items: <CartItem>[
+        CartItem(
+          id: 'item-1',
+          productId: 'prod-1',
+          name: 'Sabun Bayi Lembut',
+          quantity: 2,
+          totalPoints: 1000,
+        ),
+      ],
+      totalPoints: 1000,
+      address: 'Jl. Kemang Raya No. 24',
+      createdAt: '18 Des 2026',
+    );
+    final json = order.toJson();
+    expect(json['total_points'], 1000);
+    expect(json['created_at'], '18 Des 2026');
+    final restored = OrderRecord.fromJson(json);
+    expect(restored.totalPoints, 1000);
+    expect(restored.items.first.totalPoints, 1000);
+  });
+
   test('AuthRepositoryImpl: login, role, logout', () async {
     final repo = AuthRepositoryImpl(localStorage: storage);
     expect(repo.hasSession, false);
@@ -69,12 +96,18 @@ void main() {
     expect(repo.role, 'user');
     await repo.selectRole('mitra');
     expect(repo.role, 'mitra');
+    await repo.selectRole('user');
+    expect(repo.role, 'user');
     final repo2 = AuthRepositoryImpl(localStorage: storage);
     await Future<void>.delayed(Duration.zero);
     expect(repo2.hasSession, true);
-    expect(repo2.role, 'mitra');
+    expect(repo2.role, 'user');
     await repo2.logout();
     expect(repo2.hasSession, false);
+    final repo3 = AuthRepositoryImpl(localStorage: storage);
+    await Future<void>.delayed(Duration.zero);
+    expect(repo3.hasSession, false);
+    expect(repo3.role, 'user');
   });
 
   test('SetorRepositoryImpl: confirm -> PENDING, verify -> VERIFIED (+0.4 kg, +20 poin)', () {
@@ -145,8 +178,21 @@ void main() {
     expect(find.text('Mitra Child'), findsNothing);
   });
 
+  testWidgets('MitraSessionGuard: sesi + role user -> LoginView (tolak akses /mitra)', (tester) async {
+    final repo = _FakeRoleUserRepo();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [authRepositoryProvider.overrideWithValue(repo)],
+        child: const MaterialApp(
+          home: MitraSessionGuard(child: Text('Mitra Child')),
+        ),
+      ),
+    );
+    expect(find.text('Mitra Child'), findsNothing);
+  });
+
   testWidgets('MitraSessionGuard: sesi + role mitra -> child tampil', (tester) async {
-    final repo = _FakeAuthRepo();
+    final repo = _FakeRoleMitraRepo();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [authRepositoryProvider.overrideWithValue(repo)],
@@ -159,8 +205,18 @@ void main() {
   });
 }
 
-class _FakeAuthRepo extends AuthRepositoryImpl {
-  _FakeAuthRepo() : super();
+class _FakeRoleUserRepo extends AuthRepositoryImpl {
+  _FakeRoleUserRepo() : super();
+
+  @override
+  bool get hasSession => true;
+
+  @override
+  String get role => 'user';
+}
+
+class _FakeRoleMitraRepo extends AuthRepositoryImpl {
+  _FakeRoleMitraRepo() : super();
 
   @override
   bool get hasSession => true;

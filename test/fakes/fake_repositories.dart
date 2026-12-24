@@ -222,9 +222,13 @@ class FakePenukaranRepository implements PenukaranRepository {
 
 class FakeAuthRepository implements AuthRepository {
   bool _hasSession = false;
+  String _role = 'user';
 
   @override
   bool get hasSession => _hasSession;
+
+  @override
+  String get role => _role;
 
   @override
   Future<bool> login({required String identifier, required String password}) async {
@@ -235,6 +239,11 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> logout() async {
     _hasSession = false;
+  }
+
+  @override
+  Future<void> selectRole(String role) async {
+    _role = role;
   }
 }
 

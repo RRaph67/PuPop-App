@@ -38,8 +38,10 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   // Role akun aktif ('user' | 'mitra').
+  @override
   String get role => _role;
 
+  @override
   Future<void> selectRole(String role) async {
     if (role != 'user' && role != 'mitra') {
       return;
