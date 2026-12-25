@@ -452,8 +452,7 @@ class HomeView extends StatelessWidget {
             Positioned.fill(
               top:
                   MediaQuery.paddingOf(context).top +
-                  AppConstants.heroHeaderHeight -
-                  AppSpacing.xxl,
+                  AppConstants.heroHeaderHeight,
               child: SingleChildScrollView(
                 padding: EdgeInsets.only(
                   bottom: AppConstants.bottomNavHeight + AppSpacing.xxl,
