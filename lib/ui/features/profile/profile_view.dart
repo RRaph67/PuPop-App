@@ -60,10 +60,6 @@ class ProfileView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
                         Text(
                           'Profile',
                           style: TextStyle(
@@ -79,9 +75,6 @@ class ProfileView extends ConsumerWidget {
                             color: appColor(AppColors.primaryTint),
                           ),
                         ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),

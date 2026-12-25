@@ -154,10 +154,6 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
                         Text(
                           'Riwayat Setor',
                           style: TextStyle(
@@ -173,9 +169,6 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
                             color: appColor(AppColors.primaryTint),
                           ),
                         ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),

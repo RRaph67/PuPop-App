@@ -59,10 +59,6 @@ class PenukaranView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
                         Text(
                           'Penukaran',
                           style: TextStyle(
@@ -78,9 +74,6 @@ class PenukaranView extends ConsumerWidget {
                             color: appColor(AppColors.primaryTint),
                           ),
                         ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),
