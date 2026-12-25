@@ -37,6 +37,7 @@ class ProfileView extends ConsumerWidget {
 
   static Widget _card({required Widget child}) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: appColor(AppColors.surface),
@@ -60,21 +61,21 @@ class ProfileView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                        Text(
-                          'Profile',
-                          style: TextStyle(
-                            fontSize: AppTypography.displaySm,
-                            fontWeight: FontWeight.bold,
-                            color: appColor(AppColors.onPrimary),
-                          ),
-                        ),
-                        Text(
-                          'Informasi Pengguna',
-                          style: TextStyle(
-                            fontSize: AppTypography.textSm,
-                            color: appColor(AppColors.primaryTint),
-                          ),
-                        ),
+                  Text(
+                    'Profile',
+                    style: TextStyle(
+                      fontSize: AppTypography.displaySm,
+                      fontWeight: FontWeight.bold,
+                      color: appColor(AppColors.onPrimary),
+                    ),
+                  ),
+                  Text(
+                    'Informasi Pengguna',
+                    style: TextStyle(
+                      fontSize: AppTypography.textSm,
+                      color: appColor(AppColors.primaryTint),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -84,7 +85,7 @@ class ProfileView extends ConsumerWidget {
                   AppSpacing.lg,
                   AppSpacing.lg,
                   AppSpacing.lg,
-                  AppSpacing.xl,
+                  AppSpacing.xxxl,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +106,7 @@ class ProfileView extends ConsumerWidget {
   Widget _userCard(UserProfile profile) {
     return _card(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [

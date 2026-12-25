@@ -185,9 +185,17 @@ class PenukaranView extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Stack(
             children: [
-              Expanded(child: Text(product.name, style: _sectionStyle())),
+              Container(
+                height: 100,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: appColor(AppColors.primaryTint),
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
+                ),
+                child: Icon(Icons.redeem, size: 36, color: appColor(AppColors.primary).withValues(alpha: 0.5)),
+              ),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.md,
@@ -208,19 +216,23 @@ class PenukaranView extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(product.description, style: _descStyle()),
           const SizedBox(height: AppSpacing.md),
-          Wrap(
-            spacing: AppSpacing.xs,
+          Text(product.name, style: _sectionStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(product.description, style: _descStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('${product.pricePoints} Poin', style: _valueStyle()),
               InkWell(
                 onTap: () => context.go('/detail-produk/${product.id}'),
-                child: Icon(
-                  Icons.add,
-                  size: AppSpacing.md,
-                  color: appColor(AppColors.primary),
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: appColor(AppColors.primarySoft),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.add, size: AppSpacing.md, color: appColor(AppColors.primaryDeep)),
                 ),
               ),
             ],

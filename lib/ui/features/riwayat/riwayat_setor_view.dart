@@ -67,6 +67,7 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
 
   static Widget _card({required Widget child}) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: appColor(AppColors.surface),
@@ -154,21 +155,21 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                        Text(
-                          'Riwayat Setor',
-                          style: TextStyle(
-                            fontSize: AppTypography.displaySm,
-                            fontWeight: FontWeight.bold,
-                            color: appColor(AppColors.onPrimary),
-                          ),
-                        ),
-                        Text(
-                          'Pantau status penyetoran',
-                          style: TextStyle(
-                            fontSize: AppTypography.textSm,
-                            color: appColor(AppColors.primaryTint),
-                          ),
-                        ),
+                  Text(
+                    'Riwayat Setor',
+                    style: TextStyle(
+                      fontSize: AppTypography.displaySm,
+                      fontWeight: FontWeight.bold,
+                      color: appColor(AppColors.onPrimary),
+                    ),
+                  ),
+                  Text(
+                    'Pantau status penyetoran',
+                    style: TextStyle(
+                      fontSize: AppTypography.textSm,
+                      color: appColor(AppColors.primaryTint),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -178,7 +179,7 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
                   AppSpacing.lg,
                   AppSpacing.lg,
                   AppSpacing.lg,
-                  AppSpacing.xl,
+                  AppSpacing.xxxl,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,7 +220,7 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
   Widget _transactionCard(TransactionRecord transaction) {
     return _card(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Wrap(
             spacing: AppSpacing.xs,
