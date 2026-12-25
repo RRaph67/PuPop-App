@@ -10,7 +10,7 @@ class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
   static const double _mediaMitraHeight = 98;
-  static const double _mediaProductHeight = 96;
+  static const double _mediaProductHeight = 120;
 
   static TextStyle _sectionTitleStyle() {
     return TextStyle(
@@ -507,7 +507,7 @@ class HomeView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.md),
+                        _sectionHeader('Aksi Cepat'),
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.lg,
@@ -535,6 +535,7 @@ class HomeView extends StatelessWidget {
                             ],
                           ),
                         ),
+                        const SizedBox(height: AppSpacing.xl),
                         _sectionHeader(
                           'Lokasi Mitra',
                           actionLabel: 'Lihat semua',
@@ -569,6 +570,7 @@ class HomeView extends StatelessWidget {
                             ],
                           ),
                         ),
+                        const SizedBox(height: AppSpacing.xl),
                         _sectionHeader(
                           'Tukar Poin',
                           actionLabel: 'Lihat semua',
@@ -584,7 +586,7 @@ class HomeView extends StatelessWidget {
                             physics: const NeverScrollableScrollPhysics(),
                             mainAxisSpacing: AppSpacing.md,
                             crossAxisSpacing: AppSpacing.md,
-                            childAspectRatio: 0.6,
+                            childAspectRatio: 0.5,
                             children: [
                               _productCard(
                                 title: 'Sabun Mandi Bayi',
@@ -617,7 +619,7 @@ class HomeView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.sm),
+                        const SizedBox(height: AppSpacing.xxxl),
                       ],
                     ),
                   ),
