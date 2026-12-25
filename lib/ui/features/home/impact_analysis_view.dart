@@ -8,9 +8,19 @@ import 'package:pupop/ui/core/widgets/pupop_hero_header.dart';
 class ImpactAnalysisView extends StatelessWidget {
   const ImpactAnalysisView({super.key});
 
-  static const List<String> _barLabels = <String>['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  static const List<String> _barLabels = <String>[
+    'Jul',
+    'Agu',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Des',
+  ];
   static const List<double> _barHeights = <double>[28, 44, 58, 70, 85, 98];
-  static const List<String> _contributionLabels = <String>['Kontribusi Kategori Rumah Tangga', 'Kontribusi Kategori Pertanian'];
+  static const List<String> _contributionLabels = <String>[
+    'Kontribusi Kategori Rumah Tangga',
+    'Kontribusi Kategori Pertanian',
+  ];
   static const List<double> _contributionValues = <double>[65, 35];
 
   static TextStyle _headingStyle() {
@@ -53,7 +63,10 @@ class ImpactAnalysisView extends StatelessWidget {
 
   static Widget _sectionTitle(String title) {
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.xxl, bottom: AppSpacing.sm),
+      padding: const EdgeInsets.only(
+        top: AppSpacing.xxl,
+        bottom: AppSpacing.sm,
+      ),
       child: Text(title, style: _sectionStyle()),
     );
   }
@@ -130,7 +143,13 @@ class ImpactAnalysisView extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(label, style: _cardDescStyle()),
+              Flexible(
+                child: Text(
+                  label,
+                  style: _cardDescStyle(),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               Text(
                 '$value%',
                 style: TextStyle(
@@ -168,7 +187,13 @@ class ImpactAnalysisView extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Pengurangan Limbah Residu', style: _cardDescStyle()),
+              Flexible(
+                child: Text(
+                  'Pengurangan Limbah Residu',
+                  style: _cardDescStyle(),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               Text('15,4 kg', style: _statValueStyle()),
             ],
           ),
@@ -204,8 +229,21 @@ class ImpactAnalysisView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Analisis & Dampak', style: TextStyle(fontSize: AppTypography.displaySm, fontWeight: FontWeight.bold, color: appColor(AppColors.onPrimary))),
-                        Text('Kontribusi setoran popokmu', style: TextStyle(fontSize: AppTypography.textSm, color: appColor(AppColors.primaryTint))),
+                        Text(
+                          'Analisis & Dampak',
+                          style: TextStyle(
+                            fontSize: AppTypography.displaySm,
+                            fontWeight: FontWeight.bold,
+                            color: appColor(AppColors.onPrimary),
+                          ),
+                        ),
+                        Text(
+                          'Kontribusi setoran popokmu',
+                          style: TextStyle(
+                            fontSize: AppTypography.textSm,
+                            color: appColor(AppColors.primaryTint),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -225,9 +263,19 @@ class ImpactAnalysisView extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: _statCard(label: 'Total Berat Setoran', value: '15,4 kg')),
+                        Expanded(
+                          child: _statCard(
+                            label: 'Total Berat Setoran',
+                            value: '15,4 kg',
+                          ),
+                        ),
                         SizedBox(width: AppSpacing.sm),
-                        Expanded(child: _statCard(label: 'Total Poin Terkumpul', value: '8.270 Poin')),
+                        Expanded(
+                          child: _statCard(
+                            label: 'Total Poin Terkumpul',
+                            value: '8.270 Poin',
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.xl),

@@ -209,7 +209,9 @@ class SetorPopokView extends ConsumerWidget {
                     left: preset == _presets.first ? 0 : AppSpacing.xs,
                   ),
                   child: InkWell(
-                    onTap: () => ref.read(setorPopokProvider.notifier).setDraftWeight(preset),
+                    onTap: () => ref
+                        .read(setorPopokProvider.notifier)
+                        .setDraftWeight(preset),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.md,
@@ -264,9 +266,7 @@ class SetorPopokView extends ConsumerWidget {
                     color: appColor(AppColors.primary),
                   ),
                   const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(rule, style: _descStyle()),
-                  ),
+                  Expanded(child: Text(rule, style: _descStyle())),
                 ],
               ),
             ),
@@ -292,7 +292,10 @@ class SetorPopokView extends ConsumerWidget {
               children: [
                 Text('Lokasi Mitra', style: _sectionStyle()),
                 const SizedBox(height: AppSpacing.xs),
-                Text('Jl. In dulu aja, No. 69, Bekasi Utara', style: _descStyle()),
+                Text(
+                  'Jl. In dulu aja, No. 69, Bekasi Utara',
+                  style: _descStyle(),
+                ),
               ],
             ),
           ),
@@ -322,7 +325,13 @@ class SetorPopokView extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Jumlah setor popok', style: _descStyle()),
+              Flexible(
+                child: Text(
+                  'Jumlah setor popok',
+                  style: _descStyle(),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               Text('${_formatAmount(weightKg)} Kg', style: _valueStyle()),
             ],
           ),

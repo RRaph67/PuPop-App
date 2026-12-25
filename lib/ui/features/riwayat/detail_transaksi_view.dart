@@ -118,7 +118,8 @@ class DetailTransaksiView extends ConsumerWidget {
                   children: [
                     if (transaction == null)
                       Text('Transaksi tidak ditemukan', style: _descStyle())
-                    else ..._transactionRows(transaction),
+                    else
+                      ..._transactionRows(transaction),
                   ],
                 ),
               ),
@@ -130,8 +131,10 @@ class DetailTransaksiView extends ConsumerWidget {
   }
 
   List<Widget> _transactionRows(TransactionRecord transaction) {
-    final double? weight = transaction.finalWeightKg ?? transaction.estimatedWeightKg;
-    final int points = transaction.finalPoints ?? transaction.estimatedPoints ?? 0;
+    final double? weight =
+        transaction.finalWeightKg ?? transaction.estimatedWeightKg;
+    final int points =
+        transaction.finalPoints ?? transaction.estimatedPoints ?? 0;
     return <Widget>[
       _card(
         child: Column(
@@ -173,7 +176,13 @@ class DetailTransaksiView extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: _descStyle()),
+          Flexible(
+            child: Text(
+              label,
+              style: _descStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           Text(value, style: _valueStyle()),
         ],
       ),

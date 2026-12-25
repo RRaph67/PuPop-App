@@ -56,17 +56,9 @@ class PenukaranView extends ConsumerWidget {
           children: [
             PupopHeroHeader(
               compact: true,
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  InkWell(
-                    onTap: () => context.go('/home'),
-                    child: Icon(
-                      Icons.arrow_back,
-                      size: AppSpacing.xl,
-                      color: appColor(AppColors.onPrimary),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

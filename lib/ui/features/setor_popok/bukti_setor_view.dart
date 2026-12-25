@@ -112,8 +112,15 @@ class BuktiSetorView extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (verified.isEmpty)
-                      Text('Belum ada setoran terverifikasi', style: _descStyle())
-                    else ..._evidenceCards(verified.first, state.findMitra(verified.first.mitraId)),
+                      Text(
+                        'Belum ada setoran terverifikasi',
+                        style: _descStyle(),
+                      )
+                    else
+                      ..._evidenceCards(
+                        verified.first,
+                        state.findMitra(verified.first.mitraId),
+                      ),
                     const SizedBox(height: AppSpacing.xl),
                     if (verified.isNotEmpty)
                       PupopPillButton(
@@ -160,8 +167,14 @@ class BuktiSetorView extends ConsumerWidget {
           children: [
             Text('Rincian Penimbangan', style: _sectionStyle()),
             const SizedBox(height: AppSpacing.md),
-            _infoRow('Berat Estimasi Awal', '${_formatKg(ticket.estimatedWeightKg)} kg'),
-            _infoRow('Berat Final Terverifikasi', '${_formatKg(ticket.finalWeightKg)} kg'),
+            _infoRow(
+              'Berat Estimasi Awal',
+              '${_formatKg(ticket.estimatedWeightKg)} kg',
+            ),
+            _infoRow(
+              'Berat Final Terverifikasi',
+              '${_formatKg(ticket.finalWeightKg)} kg',
+            ),
             _infoRow('Lokasi Mitra', mitra?.name ?? '-'),
             _infoRow('Waktu Transaksi', '18 Des 2026, 09:42 WIB'),
           ],
@@ -176,7 +189,13 @@ class BuktiSetorView extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: _descStyle()),
+          Flexible(
+            child: Text(
+              label,
+              style: _descStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           Text(value, style: _valueStyle()),
         ],
       ),

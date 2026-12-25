@@ -55,7 +55,13 @@ class MitraDetailTransaksiView extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: _descStyle()),
+          Flexible(
+            child: Text(
+              label,
+              style: _descStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           Text(value, style: _valueStyle()),
         ],
       ),
@@ -125,7 +131,10 @@ class MitraDetailTransaksiView extends ConsumerWidget {
                 child: order == null
                     ? Padding(
                         padding: const EdgeInsets.all(AppSpacing.lg),
-                        child: Text('Transaksi tidak ditemukan', style: _descStyle()),
+                        child: Text(
+                          'Transaksi tidak ditemukan',
+                          style: _descStyle(),
+                        ),
                       )
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,7 +143,10 @@ class MitraDetailTransaksiView extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Detail Transaksi', style: _sectionStyle()),
+                                Text(
+                                  'Detail Transaksi',
+                                  style: _sectionStyle(),
+                                ),
                                 const SizedBox(height: AppSpacing.md),
                                 _infoRow('Alamat', order.address),
                                 _infoRow('Status', order.status),
@@ -146,16 +158,31 @@ class MitraDetailTransaksiView extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Ringkasan Pesanan', style: _sectionStyle()),
+                                Text(
+                                  'Ringkasan Pesanan',
+                                  style: _sectionStyle(),
+                                ),
                                 const SizedBox(height: AppSpacing.md),
                                 for (final item in order.items)
                                   Padding(
-                                    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                                    padding: const EdgeInsets.only(
+                                      bottom: AppSpacing.xs,
+                                    ),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text('${item.name} • ${item.quantity}x', style: _descStyle()),
-                                        Text('${item.totalPoints} Poin', style: _valueStyle()),
+                                        Flexible(
+                                          child: Text(
+                                            '${item.name} • ${item.quantity}x',
+                                            style: _descStyle(),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                        Text(
+                                          '${item.totalPoints} Poin',
+                                          style: _valueStyle(),
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -167,9 +194,15 @@ class MitraDetailTransaksiView extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Rincian Pembayaran', style: _sectionStyle()),
+                                Text(
+                                  'Rincian Pembayaran',
+                                  style: _sectionStyle(),
+                                ),
                                 const SizedBox(height: AppSpacing.md),
-                                _infoRow('Subtotal Produk', '${order.totalPoints} Poin'),
+                                _infoRow(
+                                  'Subtotal Produk',
+                                  '${order.totalPoints} Poin',
+                                ),
                                 _infoRow('Ongkos Kirim', 'Rp 0'),
                                 _infoRow('Total', '${order.totalPoints} Poin'),
                               ],

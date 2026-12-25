@@ -159,7 +159,8 @@ class TiketSetorView extends ConsumerWidget {
                   children: [
                     if (ticket == null)
                       Text('Tiket tidak ditemukan', style: _descStyle())
-                    else ..._ticketCards(ticket, context, ref),
+                    else
+                      ..._ticketCards(ticket, context, ref),
                     if (ticket != null) ...[
                       const SizedBox(height: AppSpacing.md),
                       _statusLink(context),
@@ -174,7 +175,11 @@ class TiketSetorView extends ConsumerWidget {
     );
   }
 
-  List<Widget> _ticketCards(SetorTicket ticket, BuildContext context, WidgetRef ref) {
+  List<Widget> _ticketCards(
+    SetorTicket ticket,
+    BuildContext context,
+    WidgetRef ref,
+  ) {
     final state = ref.read(setorPopokProvider);
     final MitraPoint? mitra = state.findMitra(ticket.mitraId);
     return <Widget>[
@@ -245,7 +250,13 @@ class TiketSetorView extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: _descStyle()),
+          Flexible(
+            child: Text(
+              label,
+              style: _descStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           Text(value, style: _valueStyle()),
         ],
       ),
@@ -260,7 +271,10 @@ class TiketSetorView extends ConsumerWidget {
           Text('Detail Pengajuan', style: _sectionStyle()),
           const SizedBox(height: AppSpacing.md),
           _infoRow('Mitra Tujuan', mitra?.name ?? '-'),
-          _infoRow('Estimasi Berat', '${_formatAmount(ticket.estimatedWeightKg)} kg'),
+          _infoRow(
+            'Estimasi Berat',
+            '${_formatAmount(ticket.estimatedWeightKg)} kg',
+          ),
           _infoRow('Estimasi Poin', '${ticket.estimatedPoints} Poin'),
         ],
       ),

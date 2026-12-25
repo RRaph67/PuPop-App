@@ -114,7 +114,8 @@ class RincianPesananView extends ConsumerWidget {
                   children: [
                     if (order == null)
                       Text('Pesanan tidak ditemukan', style: _descStyle())
-                    else ..._orderCards(order),
+                    else
+                      ..._orderCards(order),
                   ],
                 ),
               ),
@@ -182,7 +183,13 @@ class RincianPesananView extends ConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(item.name, style: _descStyle()),
+                  Flexible(
+                    child: Text(
+                      item.name,
+                      style: _descStyle(),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   Text(
                     '${item.quantity} pcs • Penukaran Poin',
                     style: _descStyle(),
@@ -196,7 +203,13 @@ class RincianPesananView extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Subtotal Produk', style: _descStyle()),
+                Flexible(
+                  child: Text(
+                    'Subtotal Produk',
+                    style: _descStyle(),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 Text('${order.totalPoints} Poin', style: _valueStyle()),
               ],
             ),
@@ -206,7 +219,13 @@ class RincianPesananView extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Ongkos Kirim', style: _descStyle()),
+                Flexible(
+                  child: Text(
+                    'Ongkos Kirim',
+                    style: _descStyle(),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 Text('Gratis', style: _valueStyle()),
               ],
             ),
@@ -216,7 +235,13 @@ class RincianPesananView extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Total Penukaran', style: _descStyle()),
+                Flexible(
+                  child: Text(
+                    'Total Penukaran',
+                    style: _descStyle(),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 Text('${order.totalPoints} Poin', style: _valueStyle()),
               ],
             ),
@@ -259,7 +284,13 @@ class RincianPesananView extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: _descStyle()),
+          Flexible(
+            child: Text(
+              label,
+              style: _descStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           Text(value, style: _valueStyle()),
         ],
       ),

@@ -119,7 +119,9 @@ class DetailProdukView extends ConsumerWidget {
                         label: 'Tambah ke Keranjang',
                         full: true,
                         onPressed: () {
-                          ref.read(penukaranCartProvider.notifier).addItem(product);
+                          ref
+                              .read(penukaranCartProvider.notifier)
+                              .addItem(product);
                           context.go('/keranjang');
                         },
                       ),
@@ -210,7 +212,13 @@ class DetailProdukView extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text('Total Poin', style: _descStyle()),
+          Flexible(
+            child: Text(
+              'Total Poin',
+              style: _descStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           Text('${product.pricePoints} Poin', style: _valueStyle()),
         ],
       ),

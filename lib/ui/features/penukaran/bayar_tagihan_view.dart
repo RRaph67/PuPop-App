@@ -167,7 +167,13 @@ class BayarTagihanView extends ConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(item.name, style: _descStyle()),
+                  Flexible(
+                    child: Text(
+                      item.name,
+                      style: _descStyle(),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   Text('${item.totalPoints} Poin', style: _valueStyle()),
                 ],
               ),
@@ -179,7 +185,13 @@ class BayarTagihanView extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Total', style: _descStyle()),
+                Flexible(
+                  child: Text(
+                    'Total',
+                    style: _descStyle(),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 Text('${state.totalPoints} Poin', style: _valueStyle()),
               ],
             ),
@@ -232,9 +244,7 @@ class BayarTagihanView extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(_paymentSteps[i], style: _descStyle()),
-                  ),
+                  Expanded(child: Text(_paymentSteps[i], style: _descStyle())),
                 ],
               ),
             ),
@@ -249,7 +259,13 @@ class BayarTagihanView extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: _descStyle()),
+          Flexible(
+            child: Text(
+              label,
+              style: _descStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           Text(value, style: _valueStyle()),
         ],
       ),

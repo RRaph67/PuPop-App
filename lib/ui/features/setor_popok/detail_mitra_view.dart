@@ -109,7 +109,8 @@ class DetailMitraView extends ConsumerWidget {
                   children: [
                     if (mitra == null)
                       Text('Mitra tidak ditemukan', style: _descStyle())
-                    else ..._mitraInfoCard(mitra),
+                    else
+                      ..._mitraInfoCard(mitra),
                     if (mitra != null) ...[
                       const SizedBox(height: AppSpacing.md),
                       _confirmButton(mitra, state, ref, context),
@@ -140,8 +141,16 @@ class DetailMitraView extends ConsumerWidget {
             Text(mitra.address ?? '-', style: _descStyle()),
             const SizedBox(height: AppSpacing.md),
             _infoRow('Jarak', '${mitra.distanceKm} km'),
-            _infoRow('Jam Buka', mitra.openHour > 0 ? '${mitra.openHour}:00 – ${mitra.closeHour}:00 WIB' : 'Tutup'),
-            _infoRow('Kapasitas tersedia', '${mitra.capacityTotal} slot (${mitra.capacityUsed} terisi)'),
+            _infoRow(
+              'Jam Buka',
+              mitra.openHour > 0
+                  ? '${mitra.openHour}:00 – ${mitra.closeHour}:00 WIB'
+                  : 'Tutup',
+            ),
+            _infoRow(
+              'Kapasitas tersedia',
+              '${mitra.capacityTotal} slot (${mitra.capacityUsed} terisi)',
+            ),
           ],
         ),
       ),
@@ -154,20 +163,33 @@ class DetailMitraView extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: _descStyle()),
+          Flexible(
+            child: Text(
+              label,
+              style: _descStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           Text(value, style: _valueStyle()),
         ],
       ),
     );
   }
 
-  Widget _confirmButton(MitraPoint mitra, SetorPopokState state, WidgetRef ref, BuildContext context) {
+  Widget _confirmButton(
+    MitraPoint mitra,
+    SetorPopokState state,
+    WidgetRef ref,
+    BuildContext context,
+  ) {
     return PupopPillButton(
       label: 'Konfirmasi Setor',
       full: true,
       onPressed: () {
         final String ticketId = 'ticket-${state.tickets.length + 1}';
-        ref.read(setorPopokProvider.notifier).confirmSetor(
+        ref
+            .read(setorPopokProvider.notifier)
+            .confirmSetor(
               mitra: mitra,
               weightKg: state.draftWeightKg,
               cleanlinessConfirmed: true,

@@ -19,7 +19,13 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
   // null = Semua, sisanya cocok dengan status transaksi.
   String? _filter;
 
-  static const List<String?> _options = <String?>[null, 'PENDING', 'VERIFIED', 'DITOLAK', 'CANCELLED'];
+  static const List<String?> _options = <String?>[
+    null,
+    'PENDING',
+    'VERIFIED',
+    'DITOLAK',
+    'CANCELLED',
+  ];
 
   static const Map<String, String> _statusLabels = <String, String>{
     'PENDING': 'Menunggu Verifikasi',
@@ -95,16 +101,27 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
     return '0 Poin';
   }
 
-  Widget _filterChip({required String label, required bool selected, required VoidCallback onTap}) {
+  Widget _filterChip({
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.sm,
+        ),
         decoration: BoxDecoration(
-          color: selected ? appColor(AppColors.primary) : appColor(AppColors.surface),
+          color: selected
+              ? appColor(AppColors.primary)
+              : appColor(AppColors.surface),
           borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(
-            color: selected ? appColor(AppColors.primary) : appColor(AppColors.border),
+            color: selected
+                ? appColor(AppColors.primary)
+                : appColor(AppColors.border),
           ),
         ),
         child: Text(
@@ -112,7 +129,9 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
           style: TextStyle(
             fontSize: AppTypography.textSm,
             fontWeight: FontWeight.bold,
-            color: selected ? appColor(AppColors.onPrimary) : appColor(AppColors.textHeading),
+            color: selected
+                ? appColor(AppColors.onPrimary)
+                : appColor(AppColors.textHeading),
           ),
         ),
       ),
@@ -132,17 +151,9 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
           children: [
             PupopHeroHeader(
               compact: true,
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  InkWell(
-                    onTap: () => context.go('/home'),
-                    child: Icon(
-                      Icons.arrow_back,
-                      size: AppSpacing.xl,
-                      color: appColor(AppColors.onPrimary),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,7 +194,8 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
                     const SizedBox(height: AppSpacing.md),
                     if (visible.isEmpty)
                       Text('Belum ada transaksi setoran', style: _descStyle())
-                    else ...visible.map(_transactionCard),
+                    else
+                      ...visible.map(_transactionCard),
                   ],
                 ),
               ),
@@ -241,7 +253,7 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
                 fontWeight: FontWeight.w600,
                 color: appColor(AppColors.primary),
               ),
-          ),
+            ),
           ),
         ],
       ),

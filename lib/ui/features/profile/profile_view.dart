@@ -57,17 +57,9 @@ class ProfileView extends ConsumerWidget {
           children: [
             PupopHeroHeader(
               compact: true,
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  InkWell(
-                    onTap: () => context.go('/home'),
-                    child: Icon(
-                      Icons.arrow_back,
-                      size: AppSpacing.xl,
-                      color: appColor(AppColors.onPrimary),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -160,7 +152,13 @@ class ProfileView extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Poin Saya', style: _descStyle()),
+                Flexible(
+                  child: Text(
+                    'Poin Saya',
+                    style: _descStyle(),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 Text('${profile.pointsBalance} Poin', style: _valueStyle()),
               ],
             ),
@@ -170,8 +168,17 @@ class ProfileView extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Total Popok', style: _descStyle()),
-                Text('${_formatWeight(profile.totalWeightKg)} Kg', style: _valueStyle()),
+                Flexible(
+                  child: Text(
+                    'Total Popok',
+                    style: _descStyle(),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Text(
+                  '${_formatWeight(profile.totalWeightKg)} Kg',
+                  style: _valueStyle(),
+                ),
               ],
             ),
           ),
@@ -225,7 +232,12 @@ class ProfileView extends ConsumerWidget {
     ];
   }
 
-  Widget _menuItem(BuildContext context, String title, String subtitle, VoidCallback onTap) {
+  Widget _menuItem(
+    BuildContext context,
+    String title,
+    String subtitle,
+    VoidCallback onTap,
+  ) {
     return _card(
       child: InkWell(
         onTap: onTap,

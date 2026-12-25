@@ -72,7 +72,9 @@ class _PesananSayaViewState extends ConsumerState<PesananSayaView> {
     final List<OrderRecord> allOrders = ref.watch(penukaranOrdersProvider);
     final List<OrderRecord> orders = _filter == null
         ? allOrders
-        : allOrders.where((OrderRecord order) => order.status == _filter).toList();
+        : allOrders
+              .where((OrderRecord order) => order.status == _filter)
+              .toList();
     return Scaffold(
       body: Container(
         color: appColor(AppColors.background),
@@ -131,7 +133,8 @@ class _PesananSayaViewState extends ConsumerState<PesananSayaView> {
                     const SizedBox(height: AppSpacing.md),
                     if (orders.isEmpty)
                       Text('Belum ada pesanan', style: _descStyle())
-                    else ...orders.map(_orderCard),
+                    else
+                      ...orders.map(_orderCard),
                   ],
                 ),
               ),
@@ -201,7 +204,13 @@ class _PesananSayaViewState extends ConsumerState<PesananSayaView> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(item.name, style: _descStyle()),
+                  Flexible(
+                    child: Text(
+                      item.name,
+                      style: _descStyle(),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   Text(
                     '${item.quantity} pcs • Penukaran Poin',
                     style: _descStyle(),
@@ -213,7 +222,13 @@ class _PesananSayaViewState extends ConsumerState<PesananSayaView> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(order.status, style: _descStyle()),
+              Flexible(
+                child: Text(
+                  order.status,
+                  style: _descStyle(),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               Text('${order.totalPoints} Poin', style: _valueStyle()),
             ],
           ),
