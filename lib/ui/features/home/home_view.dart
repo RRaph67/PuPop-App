@@ -97,12 +97,16 @@ class HomeView extends StatelessWidget {
               children: [
                 Icon(icon, size: 12, color: appColor(AppColors.primaryDeep)),
                 const SizedBox(width: 4),
-                Text(
-                  tag,
-                  style: TextStyle(
-                    fontSize: AppTypography.textXs,
-                    fontWeight: FontWeight.bold,
-                    color: appColor(AppColors.primaryDeep),
+                Flexible(
+                  child: Text(
+                    tag,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: AppTypography.textXs,
+                      fontWeight: FontWeight.bold,
+                      color: appColor(AppColors.primaryDeep),
+                    ),
                   ),
                 ),
               ],
@@ -174,7 +178,7 @@ class HomeView extends StatelessWidget {
 
   static Widget _mitraCard({required String name, required String address, required String distance}) {
     return Container(
-      width: 200,
+      width: 212,
       margin: const EdgeInsets.only(right: AppSpacing.md),
       decoration: BoxDecoration(
         color: appColor(AppColors.surface),
@@ -194,7 +198,7 @@ class HomeView extends StatelessWidget {
             child: Icon(Icons.store, size: 40, color: appColor(AppColors.primary).withValues(alpha: 0.5)),
           ),
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(AppSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -230,13 +234,13 @@ class HomeView extends StatelessWidget {
           Stack(
             children: [
               Container(
-                height: 120,
+                height: 84,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: appColor(AppColors.primaryTint),
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
                 ),
-                child: Icon(Icons.redeem, size: 44, color: appColor(AppColors.primary).withValues(alpha: 0.5)),
+                child: Icon(Icons.redeem, size: 32, color: appColor(AppColors.primary).withValues(alpha: 0.5)),
               ),
               if (badge != null)
                 Positioned(
@@ -268,7 +272,7 @@ class HomeView extends StatelessWidget {
                 Text(title, style: _cardTitleStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 2),
                 Text(desc, style: _cardDescStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
-                const SizedBox(height: AppSpacing.md),
+                const SizedBox(height: AppSpacing.sm),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -305,14 +309,22 @@ class HomeView extends StatelessWidget {
           ),
         ),
         Positioned(
-          top: 12,
-          right: 12,
+          top: 4,
+          right: 4,
           child: Container(
-            width: 8,
-            height: 8,
+            padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: appColor(AppColors.danger),
               shape: BoxShape.circle,
+              border: Border.all(color: appColor(AppColors.primary), width: 1.5),
+            ),
+            child: Text(
+              '3',
+              style: TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.bold,
+                color: appColor(AppColors.onPrimary),
+              ),
             ),
           ),
         ),
@@ -350,63 +362,66 @@ class HomeView extends StatelessWidget {
           ),
           // Content overlapping the header curve
           Positioned.fill(
-            top: -AppRadius.header + AppSpacing.xs,
+            top: AppConstants.heroHeaderHeight - AppRadius.header,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                0,
-                AppSpacing.lg,
-                AppSpacing.xxxl,
-              ),
+              padding: EdgeInsets.only(bottom: AppConstants.bottomNavHeight + AppSpacing.xxl),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _summaryCard(
-                          tag: 'Poin Anda',
-                          value: '8.000',
-                          link: 'Tukar Poin',
-                          icon: Icons.stars,
-                          onTap: () => context.go('/penukaran'),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _summaryCard(
+                            tag: 'Poin Anda',
+                            value: '8.000',
+                            link: 'Tukar Poin',
+                            icon: Icons.stars,
+                            onTap: () => context.go('/penukaran'),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: _summaryCard(
-                          tag: 'Total Popok',
-                          value: '10 Kg',
-                          link: 'Popok disetor',
-                          icon: Icons.recycling,
-                          onTap: () => context.go('/setor-popok'),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: _summaryCard(
+                            tag: 'Total Popok',
+                            value: '10 Kg',
+                            link: 'Popok disetor',
+                            icon: Icons.recycling,
+                            onTap: () => context.go('/setor-popok'),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   _sectionTitle('Aksi Cepat'),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => context.go('/setor-popok'),
-                          child: _quickCard(title: 'Setor Popok', subtitle: 'Setor Sekarang', icon: Icons.check_circle_outline),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: InkWell(
+                            onTap: () => context.go('/setor-popok'),
+                            child: _quickCard(title: 'Setor Popok', subtitle: 'Setor Sekarang', icon: Icons.check_circle_outline),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => context.go('/penukaran'),
-                          child: _quickCard(title: 'Penukaran', subtitle: 'Jadikan Poin', icon: Icons.stars_outlined, iconColor: AppColors.warning),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: InkWell(
+                            onTap: () => context.go('/penukaran'),
+                            child: _quickCard(title: 'Penukaran', subtitle: 'Jadikan Poin', icon: Icons.stars_outlined, iconColor: AppColors.warning),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   _sectionTitle('Lokasi Mitra'),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
+                    clipBehavior: Clip.none,
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                     child: Row(
                       children: [
                         _mitraCard(name: 'Mitra 1 – Sudimoro', address: 'Jl. In dulu aja, No. 69,', distance: '1.2 km'),
@@ -417,19 +432,22 @@ class HomeView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   _sectionTitle('Tukar Poin'),
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: AppSpacing.md,
-                    crossAxisSpacing: AppSpacing.md,
-                    childAspectRatio: 0.75,
-                    children: [
-                      _productCard(title: 'Sabun Mandi Bayi', desc: 'Lembut untuk kulit bayi', price: '500 Poin', badge: 'POPULER'),
-                      _productCard(title: 'Popok Kain', desc: 'Dapat dicuci kembali', price: '1.200 Poin', badge: 'BARU'),
-                      _productCard(title: 'Tisu Basah', desc: 'Isi 50 lembar', price: '300 Poin'),
-                      _productCard(title: 'Minyak Telon', desc: 'Menghangatkan tubuh', price: '750 Poin'),
-                    ],
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                    child: GridView.count(
+                      crossAxisCount: 2,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      mainAxisSpacing: AppSpacing.md,
+                      crossAxisSpacing: AppSpacing.md,
+                      childAspectRatio: 0.7,
+                      children: [
+                        _productCard(title: 'Sabun Mandi Bayi', desc: 'Lembut untuk kulit bayi', price: '500 Poin', badge: 'POPULER'),
+                        _productCard(title: 'Popok Kain', desc: 'Dapat dicuci kembali', price: '1.200 Poin', badge: 'BARU'),
+                        _productCard(title: 'Tisu Basah', desc: 'Isi 50 lembar', price: '300 Poin'),
+                        _productCard(title: 'Minyak Telon', desc: 'Menghangatkan tubuh', price: '750 Poin'),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.xxxl),
                 ],

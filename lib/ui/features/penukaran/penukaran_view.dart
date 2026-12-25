@@ -7,6 +7,7 @@ import 'package:pupop/ui/core/config/constants.dart';
 import 'package:pupop/ui/core/widgets/pupop_hero_header.dart';
 import 'package:pupop/ui/features/penukaran/penukaran_providers.dart';
 import 'package:pupop/domain/entities/product_item.dart';
+import 'package:pupop/domain/entities/cart_item.dart';
 
 class PenukaranView extends ConsumerWidget {
   const PenukaranView({super.key});
@@ -93,7 +94,7 @@ class PenukaranView extends ConsumerWidget {
                     _sectionTitle('List Produk'),
                     Text('${products.length} produk', style: _descStyle()),
                     const SizedBox(height: AppSpacing.md),
-                    ..._productRows(context, products),
+                    ..._productRows(context, ref, products),
                     const SizedBox(height: AppSpacing.xl),
                   ],
                 ),
@@ -163,7 +164,7 @@ class PenukaranView extends ConsumerWidget {
     return Text(label, style: _sectionStyle());
   }
 
-  List<Widget> _productRows(BuildContext context, List<ProductItem> products) {
+  List<Widget> _productRows(BuildContext context, WidgetRef ref, List<ProductItem> products) {
     final List<Widget> rows = <Widget>[];
     for (int i = 0; i < products.length; i += 2) {
       final int end = i + 2 > products.length ? products.length : i + 2;
@@ -172,7 +173,7 @@ class PenukaranView extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (int j = i; j < end; j++)
-              Expanded(child: _productCard(context, products[j])),
+              Expanded(child: _productCard(context, products[j], ref.read(penukaranCartProvider).items)),
           ],
         ),
       );
@@ -180,7 +181,8 @@ class PenukaranView extends ConsumerWidget {
     return rows;
   }
 
-  Widget _productCard(BuildContext context, ProductItem product) {
+  Widget _productCard(BuildContext context, ProductItem product, List<CartItem> cartItems) {
+    final bool inCart = cartItems.any((CartItem item) => item.productId == product.id);
     return _card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,43 +198,72 @@ class PenukaranView extends ConsumerWidget {
                 ),
                 child: Icon(Icons.redeem, size: 36, color: appColor(AppColors.primary).withValues(alpha: 0.5)),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: AppSpacing.xs,
-                ),
-                decoration: BoxDecoration(
-                  color: appColor(AppColors.primarySoft),
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                ),
-                child: Text(
-                  product.popular ? 'Populer' : 'Baru',
-                  style: TextStyle(
-                    fontSize: AppTypography.textXs,
-                    fontWeight: FontWeight.bold,
-                    color: appColor(AppColors.primaryDeep),
+              Positioned(
+                top: AppSpacing.sm,
+                left: AppSpacing.sm,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+                  decoration: BoxDecoration(
+                    color: appColor(product.popular ? AppColors.primary : AppColors.warning),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                  ),
+                  child: Text(
+                    product.popular ? 'Populer' : 'Baru',
+                    style: TextStyle(
+                      fontSize: AppTypography.textXs,
+                      fontWeight: FontWeight.bold,
+                      color: appColor(AppColors.onPrimary),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(product.name, style: _sectionStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
-          Text(product.description, style: _descStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(
+            product.name,
+            style: _sectionStyle(),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            product.description,
+            style: _descStyle(),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
           const SizedBox(height: AppSpacing.md),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text('${product.pricePoints} Poin', style: _valueStyle()),
+              Flexible(
+                child: Text(
+                  '${product.pricePoints} Poin',
+                  style: _valueStyle(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               InkWell(
                 onTap: () => context.go('/detail-produk/${product.id}'),
                 child: Container(
-                  padding: const EdgeInsets.all(4),
+                  padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: appColor(AppColors.primarySoft),
+                    color: inCart ? appColor(AppColors.success) : appColor(AppColors.primarySoft),
                     shape: BoxShape.circle,
+                    border: Border.all(
+                      color: inCart ? appColor(AppColors.success) : appColor(AppColors.primary),
+                    ),
                   ),
-                  child: Icon(Icons.add, size: AppSpacing.md, color: appColor(AppColors.primaryDeep)),
+                  child: Icon(
+                    inCart ? Icons.check : Icons.add,
+                    size: AppSpacing.md,
+                    color: inCart
+                        ? appColor(AppColors.onPrimary)
+                        : appColor(AppColors.primaryDeep),
+                  ),
                 ),
               ),
             ],

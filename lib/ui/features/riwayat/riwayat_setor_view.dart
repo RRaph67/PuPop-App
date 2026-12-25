@@ -139,6 +139,32 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
     );
   }
 
+  Widget _statusPill(String status) {
+    final bool isVerified = status == 'VERIFIED';
+    final bool isRejected = status == 'DITOLAK' || status == 'CANCELLED';
+    final Color backgroundColor = isVerified
+        ? appColor(AppColors.success)
+        : isRejected
+            ? appColor(AppColors.danger)
+            : appColor(AppColors.warning);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+      decoration: BoxDecoration(
+        color: backgroundColor.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        border: Border.all(color: backgroundColor),
+      ),
+      child: Text(
+        _statusLabels[status] ?? status,
+        style: TextStyle(
+          fontSize: AppTypography.textXs,
+          fontWeight: FontWeight.bold,
+          color: backgroundColor,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<TransactionRecord> all = defaultTransactions;
@@ -179,7 +205,7 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
                   AppSpacing.lg,
                   AppSpacing.lg,
                   AppSpacing.lg,
-                  AppSpacing.xxxl,
+                  AppConstants.bottomNavHeight + AppSpacing.xxl,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,19 +227,25 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
   }
 
   Widget _filterChips() {
-    return Wrap(
-      spacing: AppSpacing.xs,
-      children: [
-        for (final String? option in _options)
-          Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.xs),
-            child: _filterChip(
-              label: _optionLabels[option] ?? 'Semua',
-              selected: _filter == option,
-              onTap: () => setState(() => _filter = option),
-            ),
+    final List<Widget> chips = <Widget>[];
+    for (final String? option in _options) {
+      chips.add(
+        Padding(
+          padding: const EdgeInsets.only(right: AppSpacing.sm),
+          child: _filterChip(
+            label: _optionLabels[option] ?? 'Semua',
+            selected: _filter == option,
+            onTap: () => setState(() => _filter = option),
           ),
-      ],
+        ),
+      );
+    }
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Row(
+        children: chips,
+      ),
     );
   }
 
@@ -222,14 +254,14 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            spacing: AppSpacing.xs,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(transaction.code, style: _titleStyle()),
-              Text(
-                _statusLabels[transaction.status] ?? transaction.status,
-                style: _descStyle(),
+              Flexible(
+                child: Text(transaction.code, style: _titleStyle(), overflow: TextOverflow.ellipsis),
               ),
+              _statusPill(transaction.status),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),

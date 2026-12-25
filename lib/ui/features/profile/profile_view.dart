@@ -85,7 +85,7 @@ class ProfileView extends ConsumerWidget {
                   AppSpacing.lg,
                   AppSpacing.lg,
                   AppSpacing.lg,
-                  AppSpacing.xxxl,
+                  AppConstants.bottomNavHeight + AppSpacing.xxl,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -130,13 +130,18 @@ class ProfileView extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(profile.name, style: _sectionStyle()),
+                    Text(profile.name, style: _sectionStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(profile.email, style: _descStyle()),
+                    Text(profile.email, style: _descStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(profile.phone, style: _descStyle()),
+                    Text(profile.phone, style: _descStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
                   ],
                 ),
+              ),
+              Icon(
+                Icons.chevron_right,
+                size: AppSpacing.xl,
+                color: appColor(AppColors.iconMuted),
               ),
             ],
           ),
@@ -187,42 +192,12 @@ class ProfileView extends ConsumerWidget {
 
   List<Widget> _menuItems(BuildContext context, WidgetRef ref) {
     return <Widget>[
-      _menuItem(
-        context,
-        'Edit Profil',
-        'Detail Informasi Pengguna',
-        () => context.go('/edit-profile'),
-      ),
-      _menuItem(
-        context,
-        'Alamat Saya',
-        'Kelola alamat pengiriman',
-        () => context.go('/edit-alamat'),
-      ),
-      _menuItem(
-        context,
-        'Pesanan Saya',
-        'Detail status pesanan',
-        () => context.go('/pesanan-saya'),
-      ),
-      _menuItem(
-        context,
-        'Riwayat Setor',
-        'Pantau status penyetoran',
-        () => context.go('/riwayat-setor'),
-      ),
-      _menuItem(
-        context,
-        'FAQ',
-        'Informasi sering yang ditanyakan',
-        () => context.go('/faq'),
-      ),
-      _menuItem(
-        context,
-        'Keluar',
-        'Logout dari akun ini',
-        () => _confirmLogout(context, ref),
-      ),
+      _menuItem(context, 'Edit Profil', 'Detail Informasi Pengguna', () => context.go('/edit-profile'), Icons.person_outline),
+      _menuItem(context, 'Alamat Saya', 'Kelola alamat pengiriman', () => context.go('/edit-alamat'), Icons.location_on_outlined),
+      _menuItem(context, 'Pesanan Saya', 'Detail status pesanan', () => context.go('/pesanan-saya'), Icons.receipt_long_outlined),
+      _menuItem(context, 'Riwayat Setor', 'Pantau status penyetoran', () => context.go('/riwayat-setor'), Icons.history_outlined),
+      _menuItem(context, 'FAQ', 'Informasi sering yang ditanyakan', () => context.go('/faq'), Icons.help_outline),
+      _menuItem(context, 'Keluar', 'Logout dari akun ini', () => _confirmLogout(context, ref), Icons.logout),
     ];
   }
 
@@ -231,18 +206,44 @@ class ProfileView extends ConsumerWidget {
     String title,
     String subtitle,
     VoidCallback onTap,
+    IconData leadingIcon,
   ) {
     return _card(
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+          child: Row(
             children: [
-              Text(title, style: _sectionStyle()),
-              const SizedBox(height: AppSpacing.xs),
-              Text(subtitle, style: _descStyle()),
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.sm),
+                decoration: BoxDecoration(
+                  color: appColor(AppColors.primarySoft),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                ),
+                child: Icon(
+                  leadingIcon,
+                  size: AppSpacing.md,
+                  color: appColor(AppColors.primaryDeep),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(title, style: _sectionStyle()),
+                    const SizedBox(height: 2),
+                    Text(subtitle, style: _descStyle()),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right,
+                size: AppSpacing.xl,
+                color: appColor(AppColors.iconMuted),
+              ),
             ],
           ),
         ),
