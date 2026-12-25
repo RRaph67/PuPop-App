@@ -383,22 +383,42 @@ class HomeView extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        InkWell(
-          onTap: () => context.go('/notifications'),
-          child: Container(
-            padding: const EdgeInsets.all(AppSpacing.xs),
-            decoration: BoxDecoration(
-              color: appColor(AppColors.onPrimary).withValues(alpha: 0.24),
-              shape: BoxShape.circle,
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            InkWell(
+              onTap: () => context.go('/notifications'),
+              child: Container(
+                padding: const EdgeInsets.all(AppSpacing.xs),
+                decoration: BoxDecoration(
+                  color: appColor(AppColors.onPrimary).withValues(alpha: 0.24),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.notifications_none,
+                  size: AppSpacing.xl,
+                  color: appColor(AppColors.onPrimary),
+                ),
+              ),
             ),
-            child: Icon(
-              Icons.notifications_none,
-              size: AppSpacing.xl,
-              color: appColor(AppColors.onPrimary),
+            Positioned(
+              top: 4,
+              right: 4,
+              child: Container(
+                width: AppSpacing.sm,
+                height: AppSpacing.sm,
+                decoration: BoxDecoration(
+                  color: appColor(AppColors.danger),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: appColor(AppColors.primary),
+                    width: 1.5,
+                  ),
+                ),
+              ),
             ),
-          ),
+          ],
         ),
-        const Positioned(top: 4, right: 4, child: _UnreadDot()),
       ],
     );
   }
@@ -408,53 +428,47 @@ class HomeView extends StatelessWidget {
     return Scaffold(
       body: Container(
         color: appColor(AppColors.background),
-        child: Stack(
+        child: Column(
           children: [
-            Column(
-              children: [
-                PupopHeroHeader(
-                  trailingAction: _headerAction(context),
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
+            PupopHeroHeader(
+              trailingAction: _headerAction(context),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
                       children: [
-                        Row(
-                          children: [
-                            Text(
-                              'Hallo, Vicent',
-                              style: TextStyle(
-                                fontSize: AppTypography.textXl,
-                                fontWeight: FontWeight.bold,
-                                color: appColor(AppColors.onPrimary),
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            const Text('💧'),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
                         Text(
-                          'Mau setor popok hari ini?',
+                          'Hallo, Vicent',
                           style: TextStyle(
-                            fontSize: AppTypography.textSm,
-                            color: appColor(AppColors.onPrimary)
-                                .withValues(alpha: 0.8),
+                            fontSize: AppTypography.textXl,
+                            fontWeight: FontWeight.bold,
+                            color: appColor(AppColors.onPrimary),
                           ),
                         ),
+                        const SizedBox(width: 6),
+                        const Text('💧'),
                       ],
                     ),
-                  ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      'Mau setor popok hari ini?',
+                      style: TextStyle(
+                        fontSize: AppTypography.textSm,
+                        color: appColor(AppColors.onPrimary)
+                            .withValues(alpha: 0.8),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-            Positioned.fill(
-              top:
-                  MediaQuery.paddingOf(context).top +
-                  AppConstants.heroHeaderHeight,
+            Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.only(
+                  top: AppSpacing.xl,
                   bottom: AppConstants.bottomNavHeight + AppSpacing.xxl,
                 ),
                 child: Center(
@@ -612,23 +626,6 @@ class HomeView extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _UnreadDot extends StatelessWidget {
-  const _UnreadDot();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 8,
-      height: 8,
-      decoration: BoxDecoration(
-        color: appColor(AppColors.danger),
-        shape: BoxShape.circle,
-        border: Border.all(color: appColor(AppColors.primary), width: 1.5),
       ),
     );
   }
