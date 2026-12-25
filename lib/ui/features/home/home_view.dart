@@ -203,8 +203,6 @@ class HomeView extends StatelessWidget {
     VoidCallback? onTap,
   }) {
     return Container(
-      width: 212,
-      margin: const EdgeInsets.only(right: AppSpacing.md),
       decoration: BoxDecoration(
         color: appColor(AppColors.surface),
         borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -541,31 +539,45 @@ class HomeView extends StatelessWidget {
                           actionLabel: 'Lihat semua',
                           onTap: () => context.go('/pilih-mitra'),
                         ),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          clipBehavior: Clip.hardEdge,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.lg,
-                          ),
-                          child: Row(
+                        SizedBox(
+                          height: 210,
+                          child: PageView(
+                            padEnds: false,
+                            controller: PageController(viewportFraction: 0.86),
                             children: [
-                              _mitraCard(
-                                name: 'Mitra 1 – Sudimoro',
-                                address: 'Jl. In dulu aja, No. 69,',
-                                distance: '1.2 km',
-                                onTap: () => context.go('/detail-mitra/m1'),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  left: AppSpacing.lg,
+                                  right: AppSpacing.sm,
+                                ),
+                                child: _mitraCard(
+                                  name: 'Mitra 1 – Sudimoro',
+                                  address: 'Jl. In dulu aja, No. 69,',
+                                  distance: '1.2 km',
+                                  onTap: () => context.go('/detail-mitra/m1'),
+                                ),
                               ),
-                              _mitraCard(
-                                name: 'Mitra 2 – Blimbing',
-                                address: 'Jl. Utama No. 12',
-                                distance: '2.5 km',
-                                onTap: () => context.go('/detail-mitra/m2'),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  right: AppSpacing.sm,
+                                ),
+                                child: _mitraCard(
+                                  name: 'Mitra 2 – Blimbing',
+                                  address: 'Jl. Utama No. 12',
+                                  distance: '2.5 km',
+                                  onTap: () => context.go('/detail-mitra/m2'),
+                                ),
                               ),
-                              _mitraCard(
-                                name: 'Mitra 3 – Klojen',
-                                address: 'Pasar Besar No. 5',
-                                distance: '3.1 km',
-                                onTap: () => context.go('/detail-mitra/m3'),
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  right: AppSpacing.lg,
+                                ),
+                                child: _mitraCard(
+                                  name: 'Mitra 3 – Klojen',
+                                  address: 'Pasar Besar No. 5',
+                                  distance: '3.1 km',
+                                  onTap: () => context.go('/detail-mitra/m3'),
+                                ),
                               ),
                             ],
                           ),
