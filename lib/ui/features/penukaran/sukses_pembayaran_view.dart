@@ -105,10 +105,7 @@ class SuksesPembayaranView extends StatelessWidget {
                       'Kurir kami sedang dalam perjalanan.',
                       style: _descStyle(),
                     ),
-                    Text(
-                      'Estimasi tiba: 25–35 menit',
-                      style: _descStyle(),
-                    ),
+                    Text('Estimasi tiba: 25–35 menit', style: _descStyle()),
                     const SizedBox(height: AppSpacing.md),
                     _mitraCard(),
                     const SizedBox(height: AppSpacing.xl),

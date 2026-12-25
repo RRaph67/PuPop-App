@@ -105,10 +105,7 @@ class SuksesTokoView extends StatelessWidget {
                       'Silakan ke toko untuk mengambil produk',
                       style: _descStyle(),
                     ),
-                    Text(
-                      'Estimasi tiba: 35–60 menit',
-                      style: _descStyle(),
-                    ),
+                    Text('Estimasi tiba: 35–60 menit', style: _descStyle()),
                     const SizedBox(height: AppSpacing.md),
                     _mitraCard(),
                     const SizedBox(height: AppSpacing.xl),

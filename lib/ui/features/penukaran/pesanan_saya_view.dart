@@ -146,7 +146,9 @@ class _PesananSayaViewState extends ConsumerState<PesananSayaView> {
   }
 
   Widget _filterChips() {
-    return Row(
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
       children: [
         for (final String? option in _options)
           Padding(

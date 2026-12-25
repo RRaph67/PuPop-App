@@ -108,7 +108,10 @@ class KeranjangView extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.md),
                     if (state.items.isEmpty)
                       Text('Keranjang kosong', style: _descStyle())
-                    else ...state.items.map((CartItem item) => _itemCard(item, ref)),
+                    else
+                      ...state.items.map(
+                        (CartItem item) => _itemCard(item, ref),
+                      ),
                     const SizedBox(height: AppSpacing.xl),
                     _bottomBar(state, context),
                   ],
@@ -143,7 +146,9 @@ class KeranjangView extends ConsumerWidget {
             children: [
               Expanded(child: Text(item.name, style: _sectionStyle())),
               InkWell(
-                onTap: () => ref.read(penukaranCartProvider.notifier).removeItem(item.productId),
+                onTap: () => ref
+                    .read(penukaranCartProvider.notifier)
+                    .removeItem(item.productId),
                 child: Icon(
                   Icons.delete,
                   size: AppSpacing.md,
@@ -168,16 +173,24 @@ class KeranjangView extends ConsumerWidget {
     );
   }
 
-  Widget _qtyButton(WidgetRef ref, String productId, int quantity, String sign) {
+  Widget _qtyButton(
+    WidgetRef ref,
+    String productId,
+    int quantity,
+    String sign,
+  ) {
     return InkWell(
-      onTap: () => ref.read(penukaranCartProvider.notifier).updateQuantity(productId, quantity),
+      onTap: () => ref
+          .read(penukaranCartProvider.notifier)
+          .updateQuantity(productId, quantity),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.xs,
+        ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.pill),
-          border: Border.all(
-            color: appColor(AppColors.border),
-          ),
+          border: Border.all(color: appColor(AppColors.border)),
         ),
         child: Text(
           sign,
@@ -203,10 +216,12 @@ class KeranjangView extends ConsumerWidget {
               Text('${state.totalPoints} Poin', style: _valueStyle()),
             ],
           ),
-          PupopPillButton(
-            label: 'Lanjut Bayar',
-            full: true,
-            onPressed: () => context.go('/bayar-tagihan'),
+          Expanded(
+            child: PupopPillButton(
+              label: 'Lanjut Bayar',
+              full: true,
+              onPressed: () => context.go('/bayar-tagihan'),
+            ),
           ),
         ],
       ),

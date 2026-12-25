@@ -266,7 +266,14 @@ class BayarTagihanView extends ConsumerWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          Text(value, style: _valueStyle()),
+          const SizedBox(width: AppSpacing.xs),
+          Flexible(
+            child: Text(
+              value,
+              style: _valueStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ),
     );

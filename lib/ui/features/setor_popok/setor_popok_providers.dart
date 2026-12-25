@@ -125,31 +125,35 @@ class SetorPopokState {
 
   SetorPopokState setDraftWeight(double kg) => copyWith(draftWeightKg: kg);
 
-  SetorPopokState addDraft(SetorDraft draft) => copyWith(drafts: <SetorDraft>[...drafts, draft]);
+  SetorPopokState addDraft(SetorDraft draft) =>
+      copyWith(drafts: <SetorDraft>[...drafts, draft]);
 
-  SetorPopokState addTicket(SetorTicket ticket) => copyWith(tickets: <SetorTicket>[...tickets, ticket]);
+  SetorPopokState addTicket(SetorTicket ticket) =>
+      copyWith(tickets: <SetorTicket>[...tickets, ticket]);
 
   SetorPopokState cancelTicket(String ticketId) => copyWith(
-        tickets: tickets.where((SetorTicket ticket) => ticket.id != ticketId).toList(),
-      );
+    tickets: tickets
+        .where((SetorTicket ticket) => ticket.id != ticketId)
+        .toList(),
+  );
 
   SetorPopokState verifyTicket(String ticketId) => copyWith(
-        tickets: tickets.map<SetorTicket>((SetorTicket ticket) {
-          if (ticket.id == ticketId && ticket.status == 'PENDING') {
-            return SetorTicket(
-              id: ticket.id,
-              code: ticket.code,
-              status: 'VERIFIED',
-              mitraId: ticket.mitraId,
-              estimatedWeightKg: ticket.estimatedWeightKg,
-              finalWeightKg: ticket.estimatedWeightKg + 0.4,
-              estimatedPoints: ticket.estimatedPoints,
-              finalPoints: ticket.estimatedPoints + 20,
-            );
-          }
-          return ticket;
-        }).toList(),
-      );
+    tickets: tickets.map<SetorTicket>((SetorTicket ticket) {
+      if (ticket.id == ticketId && ticket.status == 'PENDING') {
+        return SetorTicket(
+          id: ticket.id,
+          code: ticket.code,
+          status: 'VERIFIED',
+          mitraId: ticket.mitraId,
+          estimatedWeightKg: ticket.estimatedWeightKg,
+          finalWeightKg: ticket.estimatedWeightKg + 0.4,
+          estimatedPoints: ticket.estimatedPoints,
+          finalPoints: ticket.estimatedPoints + 20,
+        );
+      }
+      return ticket;
+    }).toList(),
+  );
 
   // Membuat draft + tiket sekaligus untuk mitra & bobot yang dipilih.
   SetorPopokState confirmSetor({
@@ -213,11 +217,13 @@ class SetorPopokNotifier extends Notifier<SetorPopokState> {
     required double weightKg,
     required bool cleanlinessConfirmed,
   }) => state = state.confirmSetor(
-        mitra: mitra,
-        weightKg: weightKg,
-        cleanlinessConfirmed: cleanlinessConfirmed,
-      );
+    mitra: mitra,
+    weightKg: weightKg,
+    cleanlinessConfirmed: cleanlinessConfirmed,
+  );
 }
 
 final setorPopokProvider =
-    NotifierProvider<SetorPopokNotifier, SetorPopokState>(SetorPopokNotifier.new);
+    NotifierProvider<SetorPopokNotifier, SetorPopokState>(
+      SetorPopokNotifier.new,
+    );

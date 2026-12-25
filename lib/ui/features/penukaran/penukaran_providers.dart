@@ -74,7 +74,8 @@ List<OrderRecord> defaultOrders = <OrderRecord>[
     status: 'Sedang Dikemas',
     items: <CartItem>[buildOrderLine('prod-1', 2)],
     totalPoints: 1000,
-    address: 'Nadia Putri / 0812-3456-7890, Jl. Kemang Raya No. 24, Jakarta Selatan',
+    address:
+        'Nadia Putri / 0812-3456-7890, Jl. Kemang Raya No. 24, Jakarta Selatan',
     createdAt: '17 Des 2026, 14:05 WIB',
   ),
   OrderRecord(
@@ -83,7 +84,8 @@ List<OrderRecord> defaultOrders = <OrderRecord>[
     status: 'Dalam Pengiriman',
     items: <CartItem>[buildOrderLine('prod-1', 2)],
     totalPoints: 1000,
-    address: 'Nadia Putri / 0812-3456-7890, Jl. Kemang Raya No. 24, Jakarta Selatan',
+    address:
+        'Nadia Putri / 0812-3456-7890, Jl. Kemang Raya No. 24, Jakarta Selatan',
     createdAt: '18 Des 2026, 09:42 WIB',
   ),
   OrderRecord(
@@ -92,7 +94,8 @@ List<OrderRecord> defaultOrders = <OrderRecord>[
     status: 'Sudah Diterima',
     items: <CartItem>[buildOrderLine('prod-1', 1)],
     totalPoints: 500,
-    address: 'Nadia Putri / 0812-3456-7890, Jl. Kemang Raya No. 24, Jakarta Selatan',
+    address:
+        'Nadia Putri / 0812-3456-7890, Jl. Kemang Raya No. 24, Jakarta Selatan',
     createdAt: '16 Des 2026, 10:20 WIB',
   ),
 ];
@@ -103,10 +106,8 @@ class PenukaranState {
 
   final List<CartItem> items;
 
-  int get totalPoints => items.fold<int>(
-        0,
-        (int sum, CartItem item) => sum + item.totalPoints,
-      );
+  int get totalPoints =>
+      items.fold<int>(0, (int sum, CartItem item) => sum + item.totalPoints);
 
   PenukaranState copyWith({List<CartItem>? items}) {
     return PenukaranState(items: items ?? this.items);
@@ -117,19 +118,33 @@ class PenukaranState {
     for (int i = 0; i < items.length; i++) {
       if (items[i].productId == product.id) {
         return copyWith(
-          items: <CartItem>[...items]..[i] = _cartItemWithQuantity(items[i], items[i].quantity + 1),
+          items: <CartItem>[...items]
+            ..[i] = _cartItemWithQuantity(items[i], items[i].quantity + 1),
         );
       }
     }
     return copyWith(
-      items: <CartItem>[...items, CartItem(id: product.id, productId: product.id, name: product.name, quantity: 1, totalPoints: product.pricePoints)],
+      items: <CartItem>[
+        ...items,
+        CartItem(
+          id: product.id,
+          productId: product.id,
+          name: product.name,
+          quantity: 1,
+          totalPoints: product.pricePoints,
+        ),
+      ],
     );
   }
 
   // Mengatur jumlah; quantity <= 0 menghapus item.
   PenukaranState updateQuantity(String productId, int quantity) {
     if (quantity <= 0) {
-      return copyWith(items: items.where((CartItem item) => item.productId != productId).toList());
+      return copyWith(
+        items: items
+            .where((CartItem item) => item.productId != productId)
+            .toList(),
+      );
     }
     return copyWith(
       items: items.map<CartItem>((CartItem item) {
@@ -142,7 +157,11 @@ class PenukaranState {
   }
 
   PenukaranState removeItem(String productId) {
-    return copyWith(items: items.where((CartItem item) => item.productId != productId).toList());
+    return copyWith(
+      items: items
+          .where((CartItem item) => item.productId != productId)
+          .toList(),
+    );
   }
 
   static CartItem _cartItemWithQuantity(CartItem item, int quantity) {
@@ -165,7 +184,8 @@ class PenukaranNotifier extends Notifier<PenukaranState> {
 
   void addItem(ProductItem product) => state = state.addItem(product);
 
-  void updateQuantity(String productId, int quantity) => state = state.updateQuantity(productId, quantity);
+  void updateQuantity(String productId, int quantity) =>
+      state = state.updateQuantity(productId, quantity);
 
   void removeItem(String productId) => state = state.removeItem(productId);
 }
@@ -180,4 +200,6 @@ class PenukaranOrdersNotifier extends Notifier<List<OrderRecord>> {
 }
 
 final penukaranOrdersProvider =
-    NotifierProvider<PenukaranOrdersNotifier, List<OrderRecord>>(PenukaranOrdersNotifier.new);
+    NotifierProvider<PenukaranOrdersNotifier, List<OrderRecord>>(
+      PenukaranOrdersNotifier.new,
+    );

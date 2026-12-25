@@ -22,10 +22,14 @@ class _PilihMitraViewState extends ConsumerState<PilihMitraView> {
 
   List<MitraPoint> _filteredMitraPoints(List<MitraPoint> points) {
     if (_filter == 'open') {
-      return points.where((MitraPoint mitra) => mitra.status == 'Buka').toList();
+      return points
+          .where((MitraPoint mitra) => mitra.status == 'Buka')
+          .toList();
     }
     if (_filter == 'near') {
-      return points.where((MitraPoint mitra) => mitra.distanceKm <= 2.4).toList();
+      return points
+          .where((MitraPoint mitra) => mitra.distanceKm <= 2.4)
+          .toList();
     }
     return points;
   }
@@ -79,7 +83,9 @@ class _PilihMitraViewState extends ConsumerState<PilihMitraView> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(setorPopokProvider);
-    final List<MitraPoint> mitraPoints = _filteredMitraPoints(state.mitraPoints);
+    final List<MitraPoint> mitraPoints = _filteredMitraPoints(
+      state.mitraPoints,
+    );
     return Scaffold(
       body: Container(
         color: appColor(AppColors.background),
@@ -149,13 +155,19 @@ class _PilihMitraViewState extends ConsumerState<PilihMitraView> {
 
   Widget _filterChips() {
     final List<String?> options = <String?>[null, 'open', 'near'];
-    return Row(
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
       children: [
         for (final String? option in options)
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.xs),
             child: _filterChip(
-              label: option == null ? 'Semua' : option == 'open' ? 'Sedang Buka' : 'Terdekat',
+              label: option == null
+                  ? 'Semua'
+                  : option == 'open'
+                  ? 'Sedang Buka'
+                  : 'Terdekat',
               selected: _filter == option,
               onTap: () => setState(() => _filter = option),
             ),
@@ -164,16 +176,27 @@ class _PilihMitraViewState extends ConsumerState<PilihMitraView> {
     );
   }
 
-  Widget _filterChip({required String label, required bool selected, required VoidCallback onTap}) {
+  Widget _filterChip({
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.sm,
+        ),
         decoration: BoxDecoration(
-          color: selected ? appColor(AppColors.primary) : appColor(AppColors.surface),
+          color: selected
+              ? appColor(AppColors.primary)
+              : appColor(AppColors.surface),
           borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(
-            color: selected ? appColor(AppColors.primary) : appColor(AppColors.border),
+            color: selected
+                ? appColor(AppColors.primary)
+                : appColor(AppColors.border),
           ),
         ),
         child: Text(
@@ -181,7 +204,9 @@ class _PilihMitraViewState extends ConsumerState<PilihMitraView> {
           style: TextStyle(
             fontSize: AppTypography.textSm,
             fontWeight: FontWeight.bold,
-            color: selected ? appColor(AppColors.onPrimary) : appColor(AppColors.textHeading),
+            color: selected
+                ? appColor(AppColors.onPrimary)
+                : appColor(AppColors.textHeading),
           ),
         ),
       ),
@@ -202,12 +227,20 @@ class _PilihMitraViewState extends ConsumerState<PilihMitraView> {
           const SizedBox(height: AppSpacing.xs),
           Text(mitra.address ?? '-', style: _descStyle()),
           const SizedBox(height: AppSpacing.xs),
-          Text('${_formatDistance(mitra.distanceKm)} • ${_formatHours(mitra)}', style: _descStyle()),
+          Text(
+            '${_formatDistance(mitra.distanceKm)} • ${_formatHours(mitra)}',
+            style: _descStyle(),
+          ),
           const SizedBox(height: AppSpacing.xs),
-          Text('Kapasitas tersedia ${_formatCapacity(mitra)}', style: _descStyle()),
+          Text(
+            'Kapasitas tersedia ${_formatCapacity(mitra)}',
+            style: _descStyle(),
+          ),
           const SizedBox(height: AppSpacing.md),
           PupopPillButton(
-            label: mitra.status == 'Buka' ? 'Konfirmasi Mitra' : 'Mitra dipilih',
+            label: mitra.status == 'Buka'
+                ? 'Konfirmasi Mitra'
+                : 'Mitra dipilih',
             onPressed: mitra.status == 'Buka'
                 ? () => context.go('/detail-mitra/${mitra.id}')
                 : null,
