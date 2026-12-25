@@ -195,7 +195,8 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
   }
 
   Widget _filterChips() {
-    return Row(
+    return Wrap(
+      spacing: AppSpacing.xs,
       children: [
         for (final String? option in _options)
           Padding(
@@ -215,9 +216,10 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            spacing: AppSpacing.xs,
             children: [
-              Expanded(child: Text(transaction.code, style: _titleStyle())),
+              Text(transaction.code, style: _titleStyle()),
               Text(
                 _statusLabels[transaction.status] ?? transaction.status,
                 style: _descStyle(),

@@ -68,9 +68,46 @@ class MitraHomeView extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: _sectionStyle()),
+            Text(
+              title,
+              style: _sectionStyle(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             const SizedBox(height: AppSpacing.xs),
-            Text(subtitle, style: _descStyle()),
+            Text(
+              subtitle,
+              style: _descStyle(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _ticketRow(BuildContext context, SetorTicket ticket) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+      child: InkWell(
+        onTap: () => context.go('/mitra-verifikasi-setor'),
+        child: Row(
+          children: [
+            Flexible(
+              child: Text(
+                ticket.code,
+                style: TextStyle(
+                  fontSize: AppTypography.textSm,
+                  fontWeight: FontWeight.w600,
+                  color: appColor(AppColors.textHeading),
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            Text(ticket.status, style: _descStyle()),
           ],
         ),
       ),
@@ -177,29 +214,7 @@ class MitraHomeView extends ConsumerWidget {
                           const SizedBox(height: AppSpacing.sm),
                           if (pending.isEmpty)
                             Text('Tidak ada antrean tiket', style: _descStyle())
-                          else ...pending.map((SetorTicket ticket) {
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                              child: InkWell(
-                                onTap: () => context.go('/mitra-verifikasi-setor'),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        ticket.code,
-                                        style: TextStyle(
-                                          fontSize: AppTypography.textSm,
-                                          fontWeight: FontWeight.w600,
-                                          color: appColor(AppColors.textHeading),
-                                        ),
-                                      ),
-                                    ),
-                                    Text(ticket.status, style: _descStyle()),
-                                  ],
-                                ),
-                              ),
-                            );
-                          }),
+                          else ...pending.map((SetorTicket ticket) => _ticketRow(context, ticket)),
                         ],
                       ),
                     ),

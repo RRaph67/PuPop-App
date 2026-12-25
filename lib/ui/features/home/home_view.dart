@@ -46,7 +46,13 @@ class HomeView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: _sectionStyle()),
+          Flexible(
+            child: Text(
+              title,
+              style: _sectionStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           InkWell(
             onTap: () {},
             child: Text(
@@ -143,7 +149,13 @@ class HomeView extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(distance, style: _cardDescStyle()),
+              Flexible(
+                child: Text(
+                  distance,
+                  style: _cardDescStyle(),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               PupopPillButton(label: 'Lihat'),
             ],
           ),
@@ -170,7 +182,13 @@ class HomeView extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(price, style: _cardDescStyle()),
+              Flexible(
+                child: Text(
+                  price,
+                  style: _cardDescStyle(),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
               PupopPillButton(label: 'Tukar'),
             ],
           ),

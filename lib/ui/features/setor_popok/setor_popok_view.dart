@@ -191,7 +191,8 @@ class SetorPopokView extends ConsumerWidget {
         children: [
           Text('Masukan Jumlah Popok', style: _sectionStyle()),
           const SizedBox(height: AppSpacing.md),
-          Row(
+          Wrap(
+            spacing: AppSpacing.xs,
             children: [
               Text('${_formatAmount(weightKg)} Kg', style: _valueStyle()),
               const SizedBox(width: AppSpacing.sm),
@@ -199,7 +200,8 @@ class SetorPopokView extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Row(
+          Wrap(
+            spacing: AppSpacing.xs,
             children: [
               for (final double preset in _presets)
                 Padding(

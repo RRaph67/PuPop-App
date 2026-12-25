@@ -150,7 +150,8 @@ class PenukaranView extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Row(
+          Wrap(
+            spacing: AppSpacing.xs,
             children: [
               Text('Kedaluwarsa', style: _descStyle()),
               const SizedBox(width: AppSpacing.md),
@@ -225,8 +226,8 @@ class PenukaranView extends ConsumerWidget {
           const SizedBox(height: AppSpacing.xs),
           Text(product.description, style: _descStyle()),
           const SizedBox(height: AppSpacing.md),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: AppSpacing.xs,
             children: [
               Text('${product.pricePoints} Poin', style: _valueStyle()),
               InkWell(

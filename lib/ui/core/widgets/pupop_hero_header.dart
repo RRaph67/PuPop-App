@@ -18,9 +18,9 @@ class PupopHeroHeader extends StatelessWidget {
     return Container(
       width: double.infinity,
       constraints: const BoxConstraints(minHeight: AppConstants.heroHeaderHeight),
-      color: appColor(AppColors.primary),
       padding: compact ? const EdgeInsets.only(bottom: AppSpacing.lg) : const EdgeInsets.only(bottom: AppSpacing.xl),
       decoration: BoxDecoration(
+        color: appColor(AppColors.primary),
         borderRadius: BorderRadius.vertical(
           bottom: Radius.circular(AppRadius.header),
         ),
