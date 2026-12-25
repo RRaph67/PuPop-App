@@ -62,7 +62,14 @@ class MitraDetailTransaksiView extends ConsumerWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          Text(value, style: _valueStyle()),
+          const SizedBox(width: AppSpacing.xs),
+          Flexible(
+            child: Text(
+              value,
+              style: _valueStyle(),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ),
     );
@@ -128,93 +135,104 @@ class MitraDetailTransaksiView extends ConsumerWidget {
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: order == null
-                    ? Padding(
-                        padding: const EdgeInsets.all(AppSpacing.lg),
-                        child: Text(
-                          'Transaksi tidak ditemukan',
-                          style: _descStyle(),
-                        ),
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _card(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Detail Transaksi',
-                                  style: _sectionStyle(),
-                                ),
-                                const SizedBox(height: AppSpacing.md),
-                                _infoRow('Alamat', order.address),
-                                _infoRow('Status', order.status),
-                              ],
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: order == null
+                        ? Padding(
+                            padding: const EdgeInsets.all(AppSpacing.lg),
+                            child: Text(
+                              'Transaksi tidak ditemukan',
+                              style: _descStyle(),
                             ),
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          _card(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Ringkasan Pesanan',
-                                  style: _sectionStyle(),
-                                ),
-                                const SizedBox(height: AppSpacing.md),
-                                for (final item in order.items)
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                      bottom: AppSpacing.xs,
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _card(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Detail Transaksi',
+                                      style: _sectionStyle(),
                                     ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Flexible(
-                                          child: Text(
-                                            '${item.name} • ${item.quantity}x',
-                                            style: _descStyle(),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                        Text(
-                                          '${item.totalPoints} Poin',
-                                          style: _valueStyle(),
-                                        ),
-                                      ],
+                                    const SizedBox(height: AppSpacing.md),
+                                    _infoRow('Alamat', order.address),
+                                    _infoRow('Status', order.status),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              _card(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Ringkasan Pesanan',
+                                      style: _sectionStyle(),
                                     ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          _card(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Rincian Pembayaran',
-                                  style: _sectionStyle(),
+                                    const SizedBox(height: AppSpacing.md),
+                                    for (final item in order.items)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: AppSpacing.xs,
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Flexible(
+                                              child: Text(
+                                                '${item.name} • ${item.quantity}x',
+                                                style: _descStyle(),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: AppSpacing.xs,
+                                            ),
+                                            Text(
+                                              '${item.totalPoints} Poin',
+                                              style: _valueStyle(),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                  ],
                                 ),
-                                const SizedBox(height: AppSpacing.md),
-                                _infoRow(
-                                  'Subtotal Produk',
-                                  '${order.totalPoints} Poin',
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              _card(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Rincian Pembayaran',
+                                      style: _sectionStyle(),
+                                    ),
+                                    const SizedBox(height: AppSpacing.md),
+                                    _infoRow(
+                                      'Subtotal Produk',
+                                      '${order.totalPoints} Poin',
+                                    ),
+                                    _infoRow('Ongkos Kirim', 'Rp 0'),
+                                    _infoRow(
+                                      'Total',
+                                      '${order.totalPoints} Poin',
+                                    ),
+                                  ],
                                 ),
-                                _infoRow('Ongkos Kirim', 'Rp 0'),
-                                _infoRow('Total', '${order.totalPoints} Poin'),
-                              ],
-                            ),
+                              ),
+                              const SizedBox(height: AppSpacing.xl),
+                              const PupopPillButton(
+                                label: 'Konfirmasi & Bayar',
+                                full: true,
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: AppSpacing.xl),
-                          const PupopPillButton(
-                            label: 'Konfirmasi & Bayar',
-                            full: true,
-                          ),
-                        ],
-                      ),
+                  ),
+                ),
               ),
             ),
           ],

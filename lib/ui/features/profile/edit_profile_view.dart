@@ -97,30 +97,35 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _inputField(
-                      controller: _nameController,
-                      label: 'Nama Lengkap',
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _inputField(
+                          controller: _nameController,
+                          label: 'Nama Lengkap',
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _inputField(
+                          controller: _emailController,
+                          label: 'Email',
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _inputField(
+                          controller: _phoneController,
+                          label: 'Nomor HP',
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        PupopPillButton(
+                          label: 'Simpan Perubahan',
+                          full: true,
+                          onPressed: _save,
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    _inputField(
-                      controller: _emailController,
-                      label: 'Email',
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _inputField(
-                      controller: _phoneController,
-                      label: 'Nomor HP',
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    PupopPillButton(
-                      label: 'Simpan Perubahan',
-                      full: true,
-                      onPressed: _save,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -130,7 +135,10 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
     );
   }
 
-  Widget _inputField({required TextEditingController controller, required String label}) {
+  Widget _inputField({
+    required TextEditingController controller,
+    required String label,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -158,7 +166,9 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
 
   void _save() {
     final UserProfile profile = ref.read(userProfileProvider);
-    ref.read(userProfileProvider.notifier).saveProfile(
+    ref
+        .read(userProfileProvider.notifier)
+        .saveProfile(
           UserProfile(
             id: profile.id,
             name: _nameController.text,

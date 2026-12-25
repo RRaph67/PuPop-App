@@ -138,75 +138,89 @@ class _MitraScanViewState extends ConsumerState<MitraScanView> {
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _card(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(AppSpacing.md),
-                            decoration: BoxDecoration(
-                              color: appColor(AppColors.primaryTint),
-                              borderRadius: BorderRadius.circular(AppRadius.md),
-                            ),
-                            child: Icon(
-                              Icons.camera_alt,
-                              size: AppSpacing.xl,
-                              color: appColor(AppColors.primaryDeep),
-                            ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _card(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(AppSpacing.md),
+                                decoration: BoxDecoration(
+                                  color: appColor(AppColors.primaryTint),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.md,
+                                  ),
+                                ),
+                                child: Icon(
+                                  Icons.camera_alt,
+                                  size: AppSpacing.xl,
+                                  color: appColor(AppColors.primaryDeep),
+                                ),
+                              ),
+                              Text('Kamera Aktif', style: _descStyle()),
+                            ],
                           ),
-                          Text('Kamera Aktif', style: _descStyle()),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _card(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          TextField(
-                            controller: _codeController,
-                            decoration: const InputDecoration(
-                              hintText: 'Masukkan kode tiket',
-                              border: InputBorder.none,
-                            ),
-                            style: TextStyle(
-                              fontSize: AppTypography.textBase,
-                              color: appColor(AppColors.textHeading),
-                            ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _card(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              TextField(
+                                controller: _codeController,
+                                decoration: const InputDecoration(
+                                  hintText: 'Masukkan kode tiket',
+                                  border: InputBorder.none,
+                                ),
+                                style: TextStyle(
+                                  fontSize: AppTypography.textBase,
+                                  color: appColor(AppColors.textHeading),
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              PupopPillButton(
+                                label: 'Cek',
+                                full: true,
+                                onPressed: _check,
+                              ),
+                            ],
                           ),
+                        ),
+                        if (_result != null) ...[
                           const SizedBox(height: AppSpacing.md),
-                          PupopPillButton(
-                            label: 'Cek',
-                            full: true,
-                            onPressed: _check,
+                          _card(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(_result!.code, style: _sectionStyle()),
+                                Text(
+                                  _statusLabels[_result!.status] ??
+                                      _result!.status,
+                                  style: _descStyle(),
+                                ),
+                                Text(
+                                  'Mitra: ${_mitraName(_result!.mitraId)}',
+                                  style: _descStyle(),
+                                ),
+                              ],
+                            ),
                           ),
-                        ],
-                      ),
-                    ),
-                    if (_result != null) ...[
-                      const SizedBox(height: AppSpacing.md),
-                      _card(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(_result!.code, style: _sectionStyle()),
-                            Text(
-                              _statusLabels[_result!.status] ?? _result!.status,
+                        ] else if (_codeController.text.trim().isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.md),
+                            child: Text(
+                              'Tiket tidak ditemukan',
                               style: _descStyle(),
                             ),
-                            Text('Mitra: ${_mitraName(_result!.mitraId)}', style: _descStyle()),
-                          ],
-                        ),
-                      ),
-                    ] else if (_codeController.text.trim().isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.md),
-                        child: Text('Tiket tidak ditemukan', style: _descStyle()),
-                      ),
-                  ],
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

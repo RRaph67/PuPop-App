@@ -56,41 +56,48 @@ class _OnboardingViewState extends State<OnboardingView> {
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(AppSpacing.xl),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _titles[_index],
-                        style: _headingStyle(_titles[_index]),
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Text(
-                        _descs[_index],
-                        style: _descStyle(_descs[_index]),
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          for (int i = 0; i < _titles.length; i++)
-                            Padding(
-                              padding: EdgeInsets.only(
-                                left: i == 0 ? 0 : AppSpacing.sm,
-                              ),
-                              child: Container(
-                                width: AppSpacing.xs,
-                                height: AppSpacing.xs,
-                                decoration: BoxDecoration(
-                                  color: i == _index
-                                      ? appColor(AppColors.primary)
-                                      : appColor(AppColors.border),
-                                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                          Text(
+                            _titles[_index],
+                            style: _headingStyle(_titles[_index]),
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          Text(
+                            _descs[_index],
+                            style: _descStyle(_descs[_index]),
+                          ),
+                          const SizedBox(height: AppSpacing.xl),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              for (int i = 0; i < _titles.length; i++)
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                    left: i == 0 ? 0 : AppSpacing.sm,
+                                  ),
+                                  child: Container(
+                                    width: AppSpacing.xs,
+                                    height: AppSpacing.xs,
+                                    decoration: BoxDecoration(
+                                      color: i == _index
+                                          ? appColor(AppColors.primary)
+                                          : appColor(AppColors.border),
+                                      borderRadius: BorderRadius.circular(
+                                        AppRadius.pill,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
+                            ],
+                          ),
                         ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),

@@ -9,19 +9,22 @@ import 'package:pupop/ui/core/widgets/pupop_pill_button.dart';
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
-  static TextStyle _headingStyle() {
+  static const double _mediaMitraHeight = 98;
+  static const double _mediaProductHeight = 120;
+
+  static TextStyle _sectionTitleStyle() {
     return TextStyle(
-      fontSize: AppTypography.textXl,
+      fontSize: AppTypography.textBase,
       fontWeight: FontWeight.bold,
       color: appColor(AppColors.textHeading),
     );
   }
 
-  static TextStyle _sectionStyle() {
+  static TextStyle _sectionLinkStyle() {
     return TextStyle(
-      fontSize: AppTypography.textLg,
-      fontWeight: FontWeight.bold,
-      color: appColor(AppColors.textHeading),
+      fontSize: AppTypography.textSm,
+      fontWeight: FontWeight.w600,
+      color: appColor(AppColors.primary),
     );
   }
 
@@ -35,42 +38,24 @@ class HomeView extends StatelessWidget {
 
   static TextStyle _cardDescStyle() {
     return TextStyle(
-      fontSize: AppTypography.textSm,
+      fontSize: AppTypography.textXs,
       color: appColor(AppColors.textSecondary),
     );
   }
 
-  static Widget _sectionTitle(String title, {VoidCallback? onTap}) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.xxl,
-        AppSpacing.lg,
-        AppSpacing.sm,
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Flexible(
-            child: Text(
-              title,
-              style: _sectionStyle(),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          InkWell(
-            onTap: onTap ?? () {},
-            child: Text(
-              'Lihat semua',
-              style: TextStyle(
-                fontSize: AppTypography.textSm,
-                fontWeight: FontWeight.w600,
-                color: appColor(AppColors.primary),
-              ),
-            ),
-          ),
-        ],
-      ),
+  static TextStyle _valueStyle() {
+    return TextStyle(
+      fontSize: AppTypography.textLg,
+      fontWeight: FontWeight.bold,
+      color: appColor(AppColors.textHeading),
+    );
+  }
+
+  static TextStyle _linkStyle() {
+    return TextStyle(
+      fontSize: AppTypography.textXs,
+      fontWeight: FontWeight.w600,
+      color: appColor(AppColors.primary),
     );
   }
 
@@ -78,33 +63,29 @@ class HomeView extends StatelessWidget {
     required String tag,
     required String value,
     required String link,
-    required VoidCallback onTap,
     required IconData icon,
+    required VoidCallback onTap,
   }) {
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: appColor(AppColors.surface),
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: appColor(AppColors.border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: AppSpacing.xs,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
             decoration: BoxDecoration(
-              color: appColor(AppColors.primaryTint),
+              color: appColor(AppColors.primarySoft),
               borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 12, color: appColor(AppColors.primaryDeep)),
-                const SizedBox(width: 4),
+                Icon(icon, size: 12, color: appColor(AppColors.primaryText)),
+                const SizedBox(width: 5),
                 Flexible(
                   child: Text(
                     tag,
@@ -112,27 +93,20 @@ class HomeView extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: AppTypography.textXs,
-                      fontWeight: FontWeight.bold,
-                      color: appColor(AppColors.primaryDeep),
+                      fontWeight: FontWeight.w500,
+                      color: appColor(AppColors.primaryText),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          Text(value, style: _headingStyle()),
-          const SizedBox(height: AppSpacing.sm),
+          const SizedBox(height: AppSpacing.xs),
+          Text(value, style: _valueStyle()),
+          const SizedBox(height: AppSpacing.xs),
           InkWell(
             onTap: onTap,
-            child: Text(
-              link,
-              style: TextStyle(
-                fontSize: AppTypography.textSm,
-                fontWeight: FontWeight.w600,
-                color: appColor(AppColors.primary),
-              ),
-            ),
+            child: Text(link, style: _linkStyle()),
           ),
         ],
       ),
@@ -143,44 +117,80 @@ class HomeView extends StatelessWidget {
     required String title,
     required String subtitle,
     required IconData icon,
-    String? iconColor,
+    bool orange = false,
+    required VoidCallback onTap,
   }) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: appColor(AppColors.surface),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: appColor(AppColors.border)),
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        decoration: BoxDecoration(
+          color: appColor(AppColors.surface),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: orange
+                    ? appColor(AppColors.warningSoft)
+                    : appColor(AppColors.primaryTint),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
+              ),
+              child: Icon(
+                icon,
+                size: 20,
+                color: orange
+                    ? appColor(AppColors.warning)
+                    : appColor(AppColors.primary),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: _cardTitleStyle()),
+                  const SizedBox(height: 2),
+                  Text(subtitle, style: _cardDescStyle()),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static Widget _sectionHeader(
+    String title, {
+    String? actionLabel,
+    VoidCallback? onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.xl,
+        AppSpacing.lg,
+        AppSpacing.md,
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            decoration: BoxDecoration(
-              color: iconColor != null
-                  ? appColor(iconColor).withValues(alpha: 0.1)
-                  : appColor(AppColors.primaryTint),
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
-            child: Icon(
-              icon,
-              size: AppSpacing.xl,
-              color: iconColor != null
-                  ? appColor(iconColor)
-                  : appColor(AppColors.primary),
+          Flexible(
+            child: Text(
+              title,
+              style: _sectionTitleStyle(),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: _cardTitleStyle()),
-                const SizedBox(height: 2),
-                Text(subtitle, style: _cardDescStyle()),
-              ],
+          if (actionLabel != null)
+            InkWell(
+              onTap: onTap ?? () {},
+              child: Text(actionLabel, style: _sectionLinkStyle()),
             ),
-          ),
         ],
       ),
     );
@@ -190,6 +200,7 @@ class HomeView extends StatelessWidget {
     required String name,
     required String address,
     required String distance,
+    VoidCallback? onTap,
   }) {
     return Container(
       width: 212,
@@ -197,28 +208,28 @@ class HomeView extends StatelessWidget {
       decoration: BoxDecoration(
         color: appColor(AppColors.surface),
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: appColor(AppColors.border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: 100,
+            height: _mediaMitraHeight,
             width: double.infinity,
             decoration: BoxDecoration(
               color: appColor(AppColors.primaryTint),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(AppRadius.lg),
-              ),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Icon(
-              Icons.store,
+              Icons.home,
               size: 40,
               color: appColor(AppColors.primary).withValues(alpha: 0.5),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.sm),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -228,7 +239,7 @@ class HomeView extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(
                   address,
                   style: _cardDescStyle(),
@@ -239,15 +250,20 @@ class HomeView extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      distance,
-                      style: TextStyle(
-                        fontSize: AppTypography.textSm,
-                        fontWeight: FontWeight.bold,
-                        color: appColor(AppColors.primary),
+                    Flexible(
+                      child: Text(
+                        distance,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: AppTypography.textSm,
+                          fontWeight: FontWeight.bold,
+                          color: appColor(AppColors.primary),
+                        ),
                       ),
                     ),
-                    PupopPillButton(label: 'Lihat'),
+                    if (onTap != null)
+                      PupopPillButton(label: 'Lihat', onPressed: onTap),
                   ],
                 ),
               ],
@@ -263,12 +279,12 @@ class HomeView extends StatelessWidget {
     required String desc,
     required String price,
     String? badge,
+    VoidCallback? onTap,
   }) {
     return Container(
       decoration: BoxDecoration(
         color: appColor(AppColors.surface),
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: appColor(AppColors.border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -277,17 +293,15 @@ class HomeView extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               Container(
-                height: 72,
+                height: _mediaProductHeight,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: appColor(AppColors.primaryTint),
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(AppRadius.lg),
-                  ),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Icon(
-                  Icons.redeem,
-                  size: 32,
+                  Icons.swap_horiz,
+                  size: 40,
                   color: appColor(AppColors.primary).withValues(alpha: 0.5),
                 ),
               ),
@@ -297,11 +311,13 @@ class HomeView extends StatelessWidget {
                   left: 8,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: AppSpacing.xs,
+                      horizontal: 9,
+                      vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: appColor(AppColors.primaryDeep),
+                      color: badge == 'POPULER'
+                          ? appColor(AppColors.danger)
+                          : appColor(AppColors.warning),
                       borderRadius: BorderRadius.circular(AppRadius.pill),
                     ),
                     child: Text(
@@ -317,14 +333,17 @@ class HomeView extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
                   style: _cardTitleStyle(),
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
@@ -348,7 +367,8 @@ class HomeView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    PupopPillButton(label: 'Tukar'),
+                    if (onTap != null)
+                      PupopPillButton(label: 'Tukar', onPressed: onTap),
                   ],
                 ),
               ],
@@ -361,13 +381,14 @@ class HomeView extends StatelessWidget {
 
   Widget _headerAction(BuildContext context) {
     return Stack(
+      clipBehavior: Clip.none,
       children: [
         InkWell(
           onTap: () => context.go('/notifications'),
           child: Container(
-            padding: const EdgeInsets.all(AppSpacing.sm),
+            padding: const EdgeInsets.all(AppSpacing.xs),
             decoration: BoxDecoration(
-              color: appColor(AppColors.primary).withValues(alpha: 0.2),
+              color: appColor(AppColors.onPrimary).withValues(alpha: 0.24),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -377,29 +398,7 @@ class HomeView extends StatelessWidget {
             ),
           ),
         ),
-        Positioned(
-          top: 4,
-          right: 4,
-          child: Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: appColor(AppColors.danger),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: appColor(AppColors.primary),
-                width: 1.5,
-              ),
-            ),
-            child: Text(
-              '3',
-              style: TextStyle(
-                fontSize: AppTypography.textXs,
-                fontWeight: FontWeight.bold,
-                color: appColor(AppColors.onPrimary),
-              ),
-            ),
-          ),
-        ),
+        const Positioned(top: 4, right: 4, child: _UnreadDot()),
       ],
     );
   }
@@ -407,184 +406,230 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
-          // Header
-          Column(
-            children: [
-              PupopHeroHeader(
-                trailingAction: _headerAction(context),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Hallo, Vicent',
-                      style: _headingStyle().copyWith(
-                        color: appColor(AppColors.onPrimary),
-                      ),
+      body: Container(
+        color: appColor(AppColors.background),
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                PupopHeroHeader(
+                  trailingAction: _headerAction(context),
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              'Hallo, Vicent',
+                              style: TextStyle(
+                                fontSize: AppTypography.textXl,
+                                fontWeight: FontWeight.bold,
+                                color: appColor(AppColors.onPrimary),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            const Text('💧'),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          'Mau setor popok hari ini?',
+                          style: TextStyle(
+                            fontSize: AppTypography.textSm,
+                            color: appColor(AppColors.onPrimary)
+                                .withValues(alpha: 0.8),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      'Mau setor popok hari ini?',
-                      style: _cardDescStyle().copyWith(
-                        color: appColor(AppColors.onPrimary)
-                            .withValues(alpha: 0.8),
-                      ),
+                  ),
+                ),
+              ],
+            ),
+            Positioned.fill(
+              top:
+                  MediaQuery.paddingOf(context).top +
+                  AppConstants.heroHeaderHeight -
+                  AppSpacing.xxl,
+              child: SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  bottom: AppConstants.bottomNavHeight + AppSpacing.xxl,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.lg,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: _summaryCard(
+                                  tag: 'Poin Anda',
+                                  value: '8.000',
+                                  link: 'Tukar Poin',
+                                  icon: Icons.stars,
+                                  onTap: () => context.go('/penukaran'),
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.md),
+                              Expanded(
+                                child: _summaryCard(
+                                  tag: 'Total Popok',
+                                  value: '10 Kilo Gram',
+                                  link: 'Popok disetor',
+                                  icon: Icons.recycling,
+                                  onTap: () => context.go('/riwayat-setor'),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        _sectionHeader('Aksi Cepat'),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.lg,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: _quickCard(
+                                  title: 'Setor Popok',
+                                  subtitle: 'Setor Sekarang',
+                                  icon: Icons.check_circle_outline,
+                                  onTap: () => context.go('/setor-popok'),
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.md),
+                              Expanded(
+                                child: _quickCard(
+                                  title: 'Penukaran',
+                                  subtitle: 'Jadukan Poin',
+                                  icon: Icons.stars_outlined,
+                                  orange: true,
+                                  onTap: () => context.go('/penukaran'),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        _sectionHeader(
+                          'Lokasi Mitra',
+                          actionLabel: 'Lihat semua',
+                          onTap: () => context.go('/pilih-mitra'),
+                        ),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          clipBehavior: Clip.none,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.lg,
+                          ),
+                          child: Row(
+                            children: [
+                              _mitraCard(
+                                name: 'Mitra 1 – Sudimoro',
+                                address: 'Jl. In dulu aja, No. 69,',
+                                distance: '1.2 km',
+                                onTap: () => context.go('/detail-mitra/m1'),
+                              ),
+                              _mitraCard(
+                                name: 'Mitra 2 – Blimbing',
+                                address: 'Jl. Utama No. 12',
+                                distance: '2.5 km',
+                                onTap: () => context.go('/detail-mitra/m2'),
+                              ),
+                              _mitraCard(
+                                name: 'Mitra 3 – Klojen',
+                                address: 'Pasar Besar No. 5',
+                                distance: '3.1 km',
+                                onTap: () => context.go('/detail-mitra/m3'),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        _sectionHeader(
+                          'Tukar Poin',
+                          actionLabel: 'Lihat semua',
+                          onTap: () => context.go('/penukaran'),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.lg,
+                          ),
+                          child: GridView.count(
+                            crossAxisCount: 2,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            mainAxisSpacing: AppSpacing.md,
+                            crossAxisSpacing: AppSpacing.md,
+                            childAspectRatio: 0.6,
+                            children: [
+                              _productCard(
+                                title: 'Sabun Mandi Bayi',
+                                desc: 'Tukar coin dari setor popok',
+                                price: '500 Poin',
+                                badge: 'POPULER',
+                                onTap: () => context.go('/detail-produk/p1'),
+                              ),
+                              _productCard(
+                                title: 'Sabun Mandi Bayi',
+                                desc: 'Tukar coin dari setor popok',
+                                price: '500 Poin',
+                                badge: 'POPULER',
+                                onTap: () => context.go('/detail-produk/p1'),
+                              ),
+                              _productCard(
+                                title: 'Sabun Mandi Bayi',
+                                desc: 'Tukar coin dari setor popok',
+                                price: '500 Poin',
+                                badge: 'BARU',
+                                onTap: () => context.go('/detail-produk/p2'),
+                              ),
+                              _productCard(
+                                title: 'Sabun Mandi Bayi',
+                                desc: 'Tukar coin dari setor popok',
+                                price: '500 Poin',
+                                badge: 'BARU',
+                                onTap: () => context.go('/detail-produk/p2'),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.xxxl),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ],
-          ),
-          // Content starts at bottom of hero header (no negative overlap)
-          // but summary cards get a small top offset so their tag pill stays visible.
-          Positioned.fill(
-            top: AppConstants.heroHeaderHeight,
-            child: SingleChildScrollView(
-              padding: EdgeInsets.only(
-                bottom: AppConstants.bottomNavHeight + AppSpacing.xxl,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      AppSpacing.lg,
-                      AppRadius.header,
-                      AppSpacing.lg,
-                      0,
-                    ),
-                    child: Row(
-                      children: [
-                        Flexible(
-                          child: _summaryCard(
-                            tag: 'Poin Anda',
-                            value: '8.000',
-                            link: 'Tukar Poin',
-                            icon: Icons.stars,
-                            onTap: () => context.go('/penukaran'),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Flexible(
-                          child: _summaryCard(
-                            tag: 'Total Popok',
-                            value: '10 Kg',
-                            link: 'Popok disetor',
-                            icon: Icons.recycling,
-                            onTap: () => context.go('/setor-popok'),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  _sectionTitle('Aksi Cepat'),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: InkWell(
-                            onTap: () => context.go('/setor-popok'),
-                            child: _quickCard(
-                              title: 'Setor Popok',
-                              subtitle: 'Setor Sekarang',
-                              icon: Icons.check_circle_outline,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: InkWell(
-                            onTap: () => context.go('/penukaran'),
-                            child: _quickCard(
-                              title: 'Penukaran',
-                              subtitle: 'Jadikan Poin',
-                              icon: Icons.stars_outlined,
-                              iconColor: AppColors.warning,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  _sectionTitle('Lokasi Mitra'),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    clipBehavior: Clip.none,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                    ),
-                    child: Row(
-                      children: [
-                        _mitraCard(
-                          name: 'Mitra 1 – Sudimoro',
-                          address: 'Jl. In dulu aja, No. 69,',
-                          distance: '1.2 km',
-                        ),
-                        _mitraCard(
-                          name: 'Mitra 2 – Blimbing',
-                          address: 'Jl. Utama No. 12',
-                          distance: '2.5 km',
-                        ),
-                        _mitraCard(
-                          name: 'Mitra 3 – Klojen',
-                          address: 'Pasar Besar No. 5',
-                          distance: '3.1 km',
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  _sectionTitle('Tukar Poin'),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
-                    ),
-                    child: GridView.count(
-                      crossAxisCount: 2,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      mainAxisSpacing: AppSpacing.md,
-                      crossAxisSpacing: AppSpacing.md,
-                      childAspectRatio: 0.7,
-                      children: [
-                        _productCard(
-                          title: 'Sabun Mandi Bayi',
-                          desc: 'Lembut untuk kulit bayi',
-                          price: '500 Poin',
-                          badge: 'POPULER',
-                        ),
-                        _productCard(
-                          title: 'Popok Kain',
-                          desc: 'Dapat dicuci kembali',
-                          price: '1.200 Poin',
-                          badge: 'BARU',
-                        ),
-                        _productCard(
-                          title: 'Tisu Basah',
-                          desc: 'Isi 50 lembar',
-                          price: '300 Poin',
-                        ),
-                        _productCard(
-                          title: 'Minyak Telon',
-                          desc: 'Menghangatkan tubuh',
-                          price: '750 Poin',
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xxxl),
-                ],
-              ),
             ),
-          ),
-        ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _UnreadDot extends StatelessWidget {
+  const _UnreadDot();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(
+        color: appColor(AppColors.danger),
+        shape: BoxShape.circle,
+        border: Border.all(color: appColor(AppColors.primary), width: 1.5),
       ),
     );
   }

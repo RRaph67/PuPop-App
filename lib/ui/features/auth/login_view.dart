@@ -117,146 +117,159 @@ class _LoginViewState extends State<LoginView> {
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _formLabel('Email atau Nomor HP'),
-                    TextField(
-                      controller: _identifierController,
-                      decoration: const InputDecoration(
-                        hintText: 'contoh@email.com atau 0812xxxx',
-                      ),
-                      style: _inputStyle(),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _formLabel('Kata Sandi'),
-                    TextField(
-                      controller: _passwordController,
-                      obscureText: _obscurePassword,
-                      decoration: InputDecoration(
-                        hintText: 'Masukkan kata sandi',
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                          ),
-                          onPressed: () {
-                            setState(() {
-                              _obscurePassword = !_obscurePassword;
-                            });
-                          },
-                        ),
-                      ),
-                      style: _inputStyle(),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Row(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Checkbox(
-                          value: _remember,
-                          onChanged: (bool? value) {
-                            setState(() {
-                              _remember = value ?? false;
-                            });
-                          },
+                        _formLabel('Email atau Nomor HP'),
+                        TextField(
+                          controller: _identifierController,
+                          decoration: const InputDecoration(
+                            hintText: 'contoh@email.com atau 0812xxxx',
+                          ),
+                          style: _inputStyle(),
                         ),
-                        const SizedBox(width: AppSpacing.sm),
+                        const SizedBox(height: AppSpacing.md),
+                        _formLabel('Kata Sandi'),
+                        TextField(
+                          controller: _passwordController,
+                          obscureText: _obscurePassword,
+                          decoration: InputDecoration(
+                            hintText: 'Masukkan kata sandi',
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                _obscurePassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  _obscurePassword = !_obscurePassword;
+                                });
+                              },
+                            ),
+                          ),
+                          style: _inputStyle(),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        Row(
+                          children: [
+                            Checkbox(
+                              value: _remember,
+                              onChanged: (bool? value) {
+                                setState(() {
+                                  _remember = value ?? false;
+                                });
+                              },
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Flexible(
+                              child: Text(
+                                'Ingat saya',
+                                style: TextStyle(
+                                  fontSize: AppTypography.textSm,
+                                  color: appColor(AppColors.textSecondary),
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.lg),
+                            InkWell(
+                              onTap: () => context.go('/forgot-password'),
+                              child: Text(
+                                'Lupa kata sandi?',
+                                style: _linkStyle(),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        PupopPillButton(
+                          label: 'Masuk',
+                          full: true,
+                          onPressed: () => context.go('/home'),
+                        ),
+                        Row(
+                          children: [
+                            const Expanded(child: Divider()),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.md,
+                                vertical: AppSpacing.xs,
+                              ),
+                              child: Text(
+                                'atau',
+                                style: TextStyle(
+                                  fontSize: AppTypography.textSm,
+                                  color: appColor(AppColors.textSecondary),
+                                ),
+                              ),
+                            ),
+                            const Expanded(child: Divider()),
+                          ],
+                        ),
+                        InkWell(
+                          onTap: () {},
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.lg,
+                              vertical: AppSpacing.md,
+                            ),
+                            decoration: BoxDecoration(
+                              color: appColor(AppColors.surface),
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.pill,
+                              ),
+                              border: Border.all(
+                                color: appColor(AppColors.border),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.only(left: AppSpacing.xs),
+                                  child: Text(
+                                    'G',
+                                    style: TextStyle(
+                                      fontSize: AppTypography.textMd,
+                                      fontWeight: FontWeight.bold,
+                                      color: appColor(AppColors.primary),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                Flexible(
+                                  child: Text(
+                                    'Lanjutkan dengan Google',
+                                    style: TextStyle(
+                                      fontSize: AppTypography.textSm,
+                                      fontWeight: FontWeight.w600,
+                                      color: appColor(AppColors.textHeading),
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
                         Text(
-                          'Ingat saya',
+                          'Belum punya akun?',
                           style: TextStyle(
                             fontSize: AppTypography.textSm,
                             color: appColor(AppColors.textSecondary),
                           ),
                         ),
-                        const SizedBox(width: AppSpacing.lg),
                         InkWell(
-                          onTap: () => context.go('/forgot-password'),
-                          child: Text(
-                            'Lupa kata sandi?',
-                            style: _linkStyle(),
-                          ),
+                          onTap: () => context.go('/register'),
+                          child: Text('Daftar di sini', style: _linkStyle()),
                         ),
                       ],
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    PupopPillButton(
-                      label: 'Masuk',
-                      full: true,
-                      onPressed: () => context.go('/home'),
-                    ),
-                    Row(
-                      children: [
-                        const Expanded(child: Divider()),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.md,
-                            vertical: AppSpacing.xs,
-                          ),
-                          child: Text(
-                            'atau',
-                            style: TextStyle(
-                              fontSize: AppTypography.textSm,
-                              color: appColor(AppColors.textSecondary),
-                            ),
-                          ),
-                        ),
-                        const Expanded(child: Divider()),
-                      ],
-                    ),
-                    InkWell(
-                      onTap: () {},
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.lg,
-                          vertical: AppSpacing.md,
-                        ),
-                        decoration: BoxDecoration(
-                          color: appColor(AppColors.surface),
-                          borderRadius: BorderRadius.circular(AppRadius.pill),
-                          border: Border.all(color: appColor(AppColors.border)),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.only(left: AppSpacing.xs),
-                              child: Text(
-                                'G',
-                                style: TextStyle(
-                                  fontSize: AppTypography.textMd,
-                                  fontWeight: FontWeight.bold,
-                                  color: appColor(AppColors.primary),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Text(
-                              'Lanjutkan dengan Google',
-                              style: TextStyle(
-                                fontSize: AppTypography.textSm,
-                                fontWeight: FontWeight.w600,
-                                color: appColor(AppColors.textHeading),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      'Belum punya akun?',
-                      style: TextStyle(
-                        fontSize: AppTypography.textSm,
-                        color: appColor(AppColors.textSecondary),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () => context.go('/register'),
-                      child: Text(
-                        'Daftar di sini',
-                        style: _linkStyle(),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

@@ -102,7 +102,7 @@ class _RegisterViewState extends State<RegisterView> {
     return TextField(
       controller: controller,
       obscureText: obscure,
-      maxLines: maxLines,
+      maxLines: maxLines ?? (obscure ? 1 : null),
       decoration: InputDecoration(hintText: hint),
       style: _inputStyle(),
     );
@@ -134,10 +134,17 @@ class _RegisterViewState extends State<RegisterView> {
         _textField(_userNameController, hint: 'Nama lengkap Anda'),
         const SizedBox(height: AppSpacing.md),
         _formLabel('Nomor HP (08xx / +62) atau Email'),
-        _textField(_userContactController, hint: 'contoh@email.com atau 0812xxxx'),
+        _textField(
+          _userContactController,
+          hint: 'contoh@email.com atau 0812xxxx',
+        ),
         const SizedBox(height: AppSpacing.md),
         _formLabel('Kata Sandi'),
-        _textField(_userPassController, hint: 'Minimal 6 karakter', obscure: true),
+        _textField(
+          _userPassController,
+          hint: 'Minimal 6 karakter',
+          obscure: true,
+        ),
         const SizedBox(height: AppSpacing.md),
         PupopPillButton(
           label: 'Buat Akun User',
@@ -162,10 +169,15 @@ class _RegisterViewState extends State<RegisterView> {
         _textField(_mitraWaController, hint: '0812xxxx atau +62'),
         const SizedBox(height: AppSpacing.md),
         _formLabel('Kata Sandi'),
-        _textField(_mitraPassController, hint: 'Minimal 6 karakter', obscure: true),
+        _textField(
+          _mitraPassController,
+          hint: 'Minimal 6 karakter',
+          obscure: true,
+        ),
         const SizedBox(height: AppSpacing.md),
         const PupopCallout(
-          message: 'Perubahan rekening & pin lokasi memerlukan verifikasi admin.',
+          message:
+              'Perubahan rekening & pin lokasi memerlukan verifikasi admin.',
           accent: PupopCalloutAccent.warning,
         ),
         Row(
@@ -203,10 +215,17 @@ class _RegisterViewState extends State<RegisterView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _formLabel('Nama Titik Kumpul'),
-        _textField(_titikNameController, hint: 'Contoh: Bank Popok Bekasi Utara'),
+        _textField(
+          _titikNameController,
+          hint: 'Contoh: Bank Popok Bekasi Utara',
+        ),
         const SizedBox(height: AppSpacing.md),
         _formLabel('Alamat Lengkap'),
-        _textField(_alamatController, hint: 'Jalan, RT/RW, Kelurahan, Kecamatan, Kota', maxLines: 2),
+        _textField(
+          _alamatController,
+          hint: 'Jalan, RT/RW, Kelurahan, Kecamatan, Kota',
+          maxLines: 2,
+        ),
         const SizedBox(height: AppSpacing.md),
         _formLabel('Pin Lokasi'),
         Container(
@@ -222,10 +241,7 @@ class _RegisterViewState extends State<RegisterView> {
                 onPressed: () {},
               ),
               const SizedBox(height: AppSpacing.xs),
-              Text(
-                'Koordinat: -6.2088, 106.8456',
-                style: _hintStyle(),
-              ),
+              Text('Koordinat: -6.2088, 106.8456', style: _hintStyle()),
             ],
           ),
         ),
@@ -288,7 +304,10 @@ class _RegisterViewState extends State<RegisterView> {
         ),
         const SizedBox(height: AppSpacing.md),
         _formLabel('Nama Bank atau E-Wallet'),
-        _textField(_bankAccountController, hint: 'Contoh: BCA / Mandiri / DANA / OVO'),
+        _textField(
+          _bankAccountController,
+          hint: 'Contoh: BCA / Mandiri / DANA / OVO',
+        ),
         const SizedBox(height: AppSpacing.md),
         _formLabel('Nomor Rekening / Akun'),
         _textField(_rekController, hint: 'Masukkan nomor rekening atau akun'),
@@ -363,9 +382,9 @@ class _RegisterViewState extends State<RegisterView> {
   Widget _buildHeader() {
     return Container(
       width: double.infinity,
-      color: appColor(AppColors.primary),
       padding: const EdgeInsets.all(AppSpacing.xl),
       decoration: BoxDecoration(
+        color: appColor(AppColors.primary),
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppRadius.header),
         ),
@@ -420,47 +439,52 @@ class _RegisterViewState extends State<RegisterView> {
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    RoleSegmentedControl(
-                      selectedRole: _role,
-                      onChanged: _selectRole,
-                      disabled: roleUserLocked,
-                    ),
-                    if (_submitted)
-                      _submittedPanel()
-                    else ...[
-                      if (_role == 'Mitra') ...[
-                        AppStepper(
-                          current: _step,
-                          total: 3,
-                          title: _stepTitle,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        RoleSegmentedControl(
+                          selectedRole: _role,
+                          onChanged: _selectRole,
+                          disabled: roleUserLocked,
                         ),
-                        _mitraForm(),
+                        if (_submitted)
+                          _submittedPanel()
+                        else ...[
+                          if (_role == 'Mitra') ...[
+                            AppStepper(
+                              current: _step,
+                              total: 3,
+                              title: _stepTitle,
+                            ),
+                            _mitraForm(),
+                          ],
+                          if (_role == 'User') _userForm(),
+                        ],
+                        const SizedBox(height: AppSpacing.md),
+                        Text(
+                          'Sudah punya akun?',
+                          style: TextStyle(
+                            fontSize: AppTypography.textSm,
+                            color: appColor(AppColors.textSecondary),
+                          ),
+                        ),
+                        InkWell(
+                          onTap: () => context.go('/login'),
+                          child: Text(
+                            'Masuk di sini',
+                            style: TextStyle(
+                              fontSize: AppTypography.textSm,
+                              fontWeight: FontWeight.w600,
+                              color: appColor(AppColors.primary),
+                            ),
+                          ),
+                        ),
                       ],
-                      if (_role == 'User') _userForm(),
-                    ],
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      'Sudah punya akun?',
-                      style: TextStyle(
-                        fontSize: AppTypography.textSm,
-                        color: appColor(AppColors.textSecondary),
-                      ),
                     ),
-                    InkWell(
-                      onTap: () => context.go('/login'),
-                      child: Text(
-                        'Masuk di sini',
-                        style: TextStyle(
-                          fontSize: AppTypography.textSm,
-                          fontWeight: FontWeight.w600,
-                          color: appColor(AppColors.primary),
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

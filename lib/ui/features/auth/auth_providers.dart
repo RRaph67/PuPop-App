@@ -11,5 +11,6 @@ class AuthSessionNotifier extends Notifier<bool> {
   void clearSession() => state = false;
 }
 
-final hasSessionProvider =
-    NotifierProvider<AuthSessionNotifier, bool>(AuthSessionNotifier.new);
+final hasSessionProvider = NotifierProvider<AuthSessionNotifier, bool>(
+  AuthSessionNotifier.new,
+);

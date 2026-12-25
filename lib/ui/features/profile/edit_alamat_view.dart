@@ -108,35 +108,40 @@ class _EditAlamatViewState extends ConsumerState<EditAlamatView> {
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _inputField(
-                      controller: _recipientController,
-                      label: 'Nama Penerima',
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _inputField(
+                          controller: _recipientController,
+                          label: 'Nama Penerima',
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _inputField(
+                          controller: _phoneController,
+                          label: 'Nomor HP',
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _inputField(
+                          controller: _addressController,
+                          label: 'Alamat Lengkap',
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _inputField(
+                          controller: _notesController,
+                          label: 'Catatan Patokan',
+                        ),
+                        const SizedBox(height: AppSpacing.xl),
+                        PupopPillButton(
+                          label: 'Simpan Perubahan',
+                          full: true,
+                          onPressed: _save,
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    _inputField(
-                      controller: _phoneController,
-                      label: 'Nomor HP',
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _inputField(
-                      controller: _addressController,
-                      label: 'Alamat Lengkap',
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _inputField(
-                      controller: _notesController,
-                      label: 'Catatan Patokan',
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    PupopPillButton(
-                      label: 'Simpan Perubahan',
-                      full: true,
-                      onPressed: _save,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -146,7 +151,10 @@ class _EditAlamatViewState extends ConsumerState<EditAlamatView> {
     );
   }
 
-  Widget _inputField({required TextEditingController controller, required String label}) {
+  Widget _inputField({
+    required TextEditingController controller,
+    required String label,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -166,7 +174,9 @@ class _EditAlamatViewState extends ConsumerState<EditAlamatView> {
 
   void _save() {
     final AddressRecord address = ref.read(addressProvider);
-    ref.read(addressProvider.notifier).saveAddress(
+    ref
+        .read(addressProvider.notifier)
+        .saveAddress(
           AddressRecord(
             id: address.id,
             recipient: _recipientController.text,

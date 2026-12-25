@@ -82,33 +82,46 @@ class _FaqViewState extends ConsumerState<FaqView> {
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Pertanyaan Umum',
-                      style: TextStyle(
-                        fontSize: AppTypography.textLg,
-                        fontWeight: FontWeight.bold,
-                        color: appColor(AppColors.textHeading),
-                      ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Pertanyaan Umum',
+                          style: TextStyle(
+                            fontSize: AppTypography.textLg,
+                            fontWeight: FontWeight.bold,
+                            color: appColor(AppColors.textHeading),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        for (
+                          int index = 0;
+                          index < _questions.length;
+                          index++
+                        ) ...[
+                          if (index > 0) const SizedBox(height: AppSpacing.md),
+                          _faqItem(index),
+                        ],
+                        const SizedBox(height: AppSpacing.md),
+                        Text(
+                          'Pusat Pengaduan',
+                          style: TextStyle(
+                            fontSize: AppTypography.textLg,
+                            fontWeight: FontWeight.bold,
+                            color: appColor(AppColors.textHeading),
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _infoCard(
+                          'Tim bantuan aktif setiap hari 08:00–20:00 WIB',
+                        ),
+                        _infoCard('Hubungi', '0812-3456-7890'),
+                      ],
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    for (int index = 0; index < _questions.length; index++)
-                      _faqItem(index),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      'Pusat Pengaduan',
-                      style: TextStyle(
-                        fontSize: AppTypography.textLg,
-                        fontWeight: FontWeight.bold,
-                        color: appColor(AppColors.textHeading),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _infoCard('Tim bantuan aktif setiap hari 08:00–20:00 WIB'),
-                    _infoCard('Hubungi', '0812-3456-7890'),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -142,6 +155,8 @@ class _FaqViewState extends ConsumerState<FaqView> {
                       fontWeight: FontWeight.bold,
                       color: appColor(AppColors.textHeading),
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 Icon(

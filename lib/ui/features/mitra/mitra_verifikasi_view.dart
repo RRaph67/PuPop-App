@@ -16,10 +16,12 @@ class MitraVerifikasiSetorView extends ConsumerStatefulWidget {
   const MitraVerifikasiSetorView({super.key});
 
   @override
-  ConsumerState<MitraVerifikasiSetorView> createState() => _MitraVerifikasiSetorViewState();
+  ConsumerState<MitraVerifikasiSetorView> createState() =>
+      _MitraVerifikasiSetorViewState();
 }
 
-class _MitraVerifikasiSetorViewState extends ConsumerState<MitraVerifikasiSetorView> {
+class _MitraVerifikasiSetorViewState
+    extends ConsumerState<MitraVerifikasiSetorView> {
   String? _selectedId;
   SetorRepository? _repo;
 
@@ -58,7 +60,9 @@ class _MitraVerifikasiSetorViewState extends ConsumerState<MitraVerifikasiSetorV
   }
 
   void _confirm(String ticketId) {
-    final VerifySetorTicketUseCase useCase = VerifySetorTicketUseCase(repository: _repo!);
+    final VerifySetorTicketUseCase useCase = VerifySetorTicketUseCase(
+      repository: _repo!,
+    );
     final DomainResult<SetorTicket> result = useCase.execute(ticketId);
     if (result is DomainSuccess<SetorTicket>) {
       setState(() => _selectedId = null);
@@ -66,7 +70,9 @@ class _MitraVerifikasiSetorViewState extends ConsumerState<MitraVerifikasiSetorV
   }
 
   void _reject(String ticketId) {
-    final CancelSetorTicketUseCase useCase = CancelSetorTicketUseCase(repository: _repo!);
+    final CancelSetorTicketUseCase useCase = CancelSetorTicketUseCase(
+      repository: _repo!,
+    );
     final DomainResult<SetorTicket> result = useCase.execute(ticketId);
     if (result is DomainSuccess<SetorTicket>) {
       setState(() => _selectedId = null);
@@ -77,7 +83,8 @@ class _MitraVerifikasiSetorViewState extends ConsumerState<MitraVerifikasiSetorV
   Widget build(BuildContext context) {
     _repo = ref.watch(setorRepositoryProvider);
     final SetorRepository repo = _repo!;
-    final List<SetorTicket> pending = repo.getTickets()
+    final List<SetorTicket> pending = repo
+        .getTickets()
         .where((SetorTicket ticket) => ticket.status == 'PENDING')
         .toList();
     final SetorTicket? selected = _selectedId == null
@@ -134,14 +141,19 @@ class _MitraVerifikasiSetorViewState extends ConsumerState<MitraVerifikasiSetorV
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (selected == null)
-                      ...pending.map(_ticketRow)
-                    else
-                      _selectedCard(selected),
-                  ],
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (selected == null)
+                          ...pending.map(_ticketRow)
+                        else
+                          _selectedCard(selected),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -162,14 +174,18 @@ class _MitraVerifikasiSetorViewState extends ConsumerState<MitraVerifikasiSetorV
             children: [
               Row(
                 children: [
-                  Expanded(
-                    child: Text(ticket.code, style: _sectionStyle()),
+                  Expanded(child: Text(ticket.code, style: _sectionStyle())),
+                  Text(
+                    _statusLabels[ticket.status] ?? ticket.status,
+                    style: _descStyle(),
                   ),
-                  Text(_statusLabels[ticket.status] ?? ticket.status, style: _descStyle()),
                 ],
               ),
               const SizedBox(height: AppSpacing.xs),
-              Text('Estimasi ${_formatWeight(ticket.estimatedWeightKg)} kg', style: _descStyle()),
+              Text(
+                'Estimasi ${_formatWeight(ticket.estimatedWeightKg)} kg',
+                style: _descStyle(),
+              ),
             ],
           ),
         ),
@@ -184,9 +200,15 @@ class _MitraVerifikasiSetorViewState extends ConsumerState<MitraVerifikasiSetorV
         children: [
           Text(ticket.code, style: _sectionStyle()),
           const SizedBox(height: AppSpacing.xs),
-          Text(_statusLabels[ticket.status] ?? ticket.status, style: _descStyle()),
+          Text(
+            _statusLabels[ticket.status] ?? ticket.status,
+            style: _descStyle(),
+          ),
           const SizedBox(height: AppSpacing.md),
-          Text('Estimasi ${_formatWeight(ticket.estimatedWeightKg)} kg', style: _descStyle()),
+          Text(
+            'Estimasi ${_formatWeight(ticket.estimatedWeightKg)} kg',
+            style: _descStyle(),
+          ),
           Text('Poin estimasi: ${ticket.estimatedPoints}', style: _descStyle()),
           const SizedBox(height: AppSpacing.md),
           Row(

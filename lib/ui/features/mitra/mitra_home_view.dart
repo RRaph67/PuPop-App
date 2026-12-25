@@ -60,7 +60,12 @@ class MitraHomeView extends ConsumerWidget {
     );
   }
 
-  Widget _quickAction(BuildContext context, String title, String subtitle, String route) {
+  Widget _quickAction(
+    BuildContext context,
+    String title,
+    String subtitle,
+    String route,
+  ) {
     return InkWell(
       onTap: () => context.go(route),
       child: Padding(
@@ -117,7 +122,8 @@ class MitraHomeView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final SetorRepository repo = ref.watch(setorRepositoryProvider);
-    final List<SetorTicket> pending = repo.getTickets()
+    final List<SetorTicket> pending = repo
+        .getTickets()
         .where((SetorTicket ticket) => ticket.status == 'PENDING')
         .toList();
     return Scaffold(
@@ -171,54 +177,94 @@ class MitraHomeView extends ConsumerWidget {
                   AppSpacing.lg,
                   AppSpacing.xl,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(child: _summaryCard('Saldo Fee Operasional', 'Rp 42.500')),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(child: _summaryCard('Bisa Ditarik', 'Rp 110.000')),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _summaryCard(
+                                'Saldo Fee Operasional',
+                                'Rp 42.500',
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: _summaryCard('Bisa Ditarik', 'Rp 110.000'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _card(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Kapasitas Penampungan',
+                                style: _sectionStyle(),
+                              ),
+                              const SizedBox(height: AppSpacing.xs),
+                              Text(
+                                '42,5 / 50 kg terpakai',
+                                style: _descStyle(),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _card(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Aksi Cepat', style: _sectionStyle()),
+                              const SizedBox(height: AppSpacing.sm),
+                              _quickAction(
+                                context,
+                                'Scan QR Setoran',
+                                'Pindai kode tiket',
+                                '/mitra-scan-qr',
+                              ),
+                              _quickAction(
+                                context,
+                                'Verifikasi Setoran Masih',
+                                'Konfirmasi tiket PENDING',
+                                '/mitra-verifikasi-setor',
+                              ),
+                              _quickAction(
+                                context,
+                                'Detail Transaksi',
+                                'Rincian pesanan',
+                                '/detail-transaksi-mitra/order-9',
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _card(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Antrean Tiket', style: _sectionStyle()),
+                              const SizedBox(height: AppSpacing.sm),
+                              if (pending.isEmpty)
+                                Text(
+                                  'Tidak ada antrean tiket',
+                                  style: _descStyle(),
+                                )
+                              else
+                                ...pending.map(
+                                  (SetorTicket ticket) =>
+                                      _ticketRow(context, ticket),
+                                ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    _card(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Kapasitas Penampungan', style: _sectionStyle()),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text('42,5 / 50 kg terpakai', style: _descStyle()),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _card(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Aksi Cepat', style: _sectionStyle()),
-                          const SizedBox(height: AppSpacing.sm),
-                          _quickAction(context, 'Scan QR Setoran', 'Pindai kode tiket', '/mitra-scan-qr'),
-                          _quickAction(context, 'Verifikasi Setoran Masih', 'Konfirmasi tiket PENDING', '/mitra-verifikasi-setor'),
-                          _quickAction(context, 'Detail Transaksi', 'Rincian pesanan', '/detail-transaksi-mitra/order-9'),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _card(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Antrean Tiket', style: _sectionStyle()),
-                          const SizedBox(height: AppSpacing.sm),
-                          if (pending.isEmpty)
-                            Text('Tidak ada antrean tiket', style: _descStyle())
-                          else ...pending.map((SetorTicket ticket) => _ticketRow(context, ticket)),
-                        ],
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

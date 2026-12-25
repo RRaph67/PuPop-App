@@ -30,4 +30,3 @@ List<OrderRecord> defaultMitraOrders = <OrderRecord>[
     createdAt: '18 Des 2026, 09:42 WIB',
   ),
 ];
-

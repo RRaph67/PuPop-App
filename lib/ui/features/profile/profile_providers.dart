@@ -29,8 +29,9 @@ class ProfileNotifier extends Notifier<UserProfile> {
   void saveProfile(UserProfile profile) => state = profile;
 }
 
-final userProfileProvider =
-    NotifierProvider<ProfileNotifier, UserProfile>(ProfileNotifier.new);
+final userProfileProvider = NotifierProvider<ProfileNotifier, UserProfile>(
+  ProfileNotifier.new,
+);
 
 class AddressNotifier extends Notifier<AddressRecord> {
   @override
@@ -39,5 +40,6 @@ class AddressNotifier extends Notifier<AddressRecord> {
   void saveAddress(AddressRecord address) => state = address;
 }
 
-final addressProvider =
-    NotifierProvider<AddressNotifier, AddressRecord>(AddressNotifier.new);
+final addressProvider = NotifierProvider<AddressNotifier, AddressRecord>(
+  AddressNotifier.new,
+);
