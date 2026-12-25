@@ -60,21 +60,21 @@ class PenukaranView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                        Text(
-                          'Penukaran',
-                          style: TextStyle(
-                            fontSize: AppTypography.displaySm,
-                            fontWeight: FontWeight.bold,
-                            color: appColor(AppColors.onPrimary),
-                          ),
-                        ),
-                        Text(
-                          'Tukar poinmu sekarang',
-                          style: TextStyle(
-                            fontSize: AppTypography.textSm,
-                            color: appColor(AppColors.primaryTint),
-                          ),
-                        ),
+                  Text(
+                    'Penukaran',
+                    style: TextStyle(
+                      fontSize: AppTypography.displaySm,
+                      fontWeight: FontWeight.bold,
+                      color: appColor(AppColors.onPrimary),
+                    ),
+                  ),
+                  Text(
+                    'Tukar poinmu sekarang',
+                    style: TextStyle(
+                      fontSize: AppTypography.textSm,
+                      color: appColor(AppColors.primaryTint),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -95,7 +95,7 @@ class PenukaranView extends ConsumerWidget {
                     Text('${products.length} produk', style: _descStyle()),
                     const SizedBox(height: AppSpacing.md),
                     ..._productRows(context, ref, products),
-                    const SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.xxxl),
                   ],
                 ),
               ),
@@ -164,7 +164,11 @@ class PenukaranView extends ConsumerWidget {
     return Text(label, style: _sectionStyle());
   }
 
-  List<Widget> _productRows(BuildContext context, WidgetRef ref, List<ProductItem> products) {
+  List<Widget> _productRows(
+    BuildContext context,
+    WidgetRef ref,
+    List<ProductItem> products,
+  ) {
     final List<Widget> rows = <Widget>[];
     for (int i = 0; i < products.length; i += 2) {
       final int end = i + 2 > products.length ? products.length : i + 2;
@@ -173,7 +177,13 @@ class PenukaranView extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (int j = i; j < end; j++)
-              Expanded(child: _productCard(context, products[j], ref.read(penukaranCartProvider).items)),
+              Expanded(
+                child: _productCard(
+                  context,
+                  products[j],
+                  ref.read(penukaranCartProvider).items,
+                ),
+              ),
           ],
         ),
       );
@@ -181,30 +191,48 @@ class PenukaranView extends ConsumerWidget {
     return rows;
   }
 
-  Widget _productCard(BuildContext context, ProductItem product, List<CartItem> cartItems) {
-    final bool inCart = cartItems.any((CartItem item) => item.productId == product.id);
+  Widget _productCard(
+    BuildContext context,
+    ProductItem product,
+    List<CartItem> cartItems,
+  ) {
+    final bool inCart = cartItems.any(
+      (CartItem item) => item.productId == product.id,
+    );
     return _card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Stack(
+            clipBehavior: Clip.none,
             children: [
               Container(
                 height: 100,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: appColor(AppColors.primaryTint),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(AppRadius.lg),
+                  ),
                 ),
-                child: Icon(Icons.redeem, size: 36, color: appColor(AppColors.primary).withValues(alpha: 0.5)),
+                child: Icon(
+                  Icons.redeem,
+                  size: 36,
+                  color: appColor(AppColors.primary).withValues(alpha: 0.5),
+                ),
               ),
               Positioned(
                 top: AppSpacing.sm,
                 left: AppSpacing.sm,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
+                    vertical: AppSpacing.xs,
+                  ),
                   decoration: BoxDecoration(
-                    color: appColor(product.popular ? AppColors.primary : AppColors.warning),
+                    color: appColor(
+                      product.popular ? AppColors.primary : AppColors.warning,
+                    ),
                     borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                   child: Text(
@@ -251,10 +279,14 @@ class PenukaranView extends ConsumerWidget {
                 child: Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: inCart ? appColor(AppColors.success) : appColor(AppColors.primarySoft),
+                    color: inCart
+                        ? appColor(AppColors.success)
+                        : appColor(AppColors.primarySoft),
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: inCart ? appColor(AppColors.success) : appColor(AppColors.primary),
+                      color: inCart
+                          ? appColor(AppColors.success)
+                          : appColor(AppColors.primary),
                     ),
                   ),
                   child: Icon(

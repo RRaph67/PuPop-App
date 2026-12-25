@@ -40,11 +40,13 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  static Widget _sectionTitle(String title) {
+  static Widget _sectionTitle(String title, {VoidCallback? onTap}) {
     return Padding(
-      padding: const EdgeInsets.only(
-        top: AppSpacing.xxl,
-        bottom: AppSpacing.sm,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.xxl,
+        AppSpacing.lg,
+        AppSpacing.sm,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -57,7 +59,7 @@ class HomeView extends StatelessWidget {
             ),
           ),
           InkWell(
-            onTap: () {},
+            onTap: onTap ?? () {},
             child: Text(
               'Lihat semua',
               style: TextStyle(
@@ -272,9 +274,10 @@ class HomeView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Stack(
+            clipBehavior: Clip.none,
             children: [
               Container(
-                height: 84,
+                height: 72,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: appColor(AppColors.primaryTint),
@@ -331,7 +334,7 @@ class HomeView extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: AppSpacing.md),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -434,9 +437,10 @@ class HomeView extends StatelessWidget {
               ),
             ],
           ),
-          // Content overlapping the header curve
+          // Content starts at bottom of hero header (no negative overlap)
+          // but summary cards get a small top offset so their tag pill stays visible.
           Positioned.fill(
-            top: AppConstants.heroHeaderHeight - AppRadius.header,
+            top: AppConstants.heroHeaderHeight,
             child: SingleChildScrollView(
               padding: EdgeInsets.only(
                 bottom: AppConstants.bottomNavHeight + AppSpacing.xxl,
@@ -445,12 +449,15 @@ class HomeView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.lg,
+                    padding: EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      AppRadius.header,
+                      AppSpacing.lg,
+                      0,
                     ),
                     child: Row(
                       children: [
-                        Expanded(
+                        Flexible(
                           child: _summaryCard(
                             tag: 'Poin Anda',
                             value: '8.000',
@@ -460,7 +467,7 @@ class HomeView extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: AppSpacing.md),
-                        Expanded(
+                        Flexible(
                           child: _summaryCard(
                             tag: 'Total Popok',
                             value: '10 Kg',

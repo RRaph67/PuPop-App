@@ -109,6 +109,7 @@ class ProfileView extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
@@ -130,14 +131,30 @@ class ProfileView extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(profile.name, style: _sectionStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    Text(
+                      profile.name,
+                      style: _sectionStyle(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(profile.email, style: _descStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    Text(
+                      profile.email,
+                      style: _descStyle(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(profile.phone, style: _descStyle(), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    Text(
+                      profile.phone,
+                      style: _descStyle(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ],
                 ),
               ),
+              const SizedBox(width: AppSpacing.md),
               Icon(
                 Icons.chevron_right,
                 size: AppSpacing.xl,
@@ -192,12 +209,48 @@ class ProfileView extends ConsumerWidget {
 
   List<Widget> _menuItems(BuildContext context, WidgetRef ref) {
     return <Widget>[
-      _menuItem(context, 'Edit Profil', 'Detail Informasi Pengguna', () => context.go('/edit-profile'), Icons.person_outline),
-      _menuItem(context, 'Alamat Saya', 'Kelola alamat pengiriman', () => context.go('/edit-alamat'), Icons.location_on_outlined),
-      _menuItem(context, 'Pesanan Saya', 'Detail status pesanan', () => context.go('/pesanan-saya'), Icons.receipt_long_outlined),
-      _menuItem(context, 'Riwayat Setor', 'Pantau status penyetoran', () => context.go('/riwayat-setor'), Icons.history_outlined),
-      _menuItem(context, 'FAQ', 'Informasi sering yang ditanyakan', () => context.go('/faq'), Icons.help_outline),
-      _menuItem(context, 'Keluar', 'Logout dari akun ini', () => _confirmLogout(context, ref), Icons.logout),
+      _menuItem(
+        context,
+        'Edit Profil',
+        'Detail Informasi Pengguna',
+        () => context.go('/edit-profile'),
+        Icons.person_outline,
+      ),
+      _menuItem(
+        context,
+        'Alamat Saya',
+        'Kelola alamat pengiriman',
+        () => context.go('/edit-alamat'),
+        Icons.location_on_outlined,
+      ),
+      _menuItem(
+        context,
+        'Pesanan Saya',
+        'Detail status pesanan',
+        () => context.go('/pesanan-saya'),
+        Icons.receipt_long_outlined,
+      ),
+      _menuItem(
+        context,
+        'Riwayat Setor',
+        'Pantau status penyetoran',
+        () => context.go('/riwayat-setor'),
+        Icons.history_outlined,
+      ),
+      _menuItem(
+        context,
+        'FAQ',
+        'Informasi sering yang ditanyakan',
+        () => context.go('/faq'),
+        Icons.help_outline,
+      ),
+      _menuItem(
+        context,
+        'Keluar',
+        'Logout dari akun ini',
+        () => _confirmLogout(context, ref),
+        Icons.logout,
+      ),
     ];
   }
 
@@ -212,8 +265,12 @@ class ProfileView extends ConsumerWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm,
+          ),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
                 padding: const EdgeInsets.all(AppSpacing.sm),
@@ -239,6 +296,7 @@ class ProfileView extends ConsumerWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: AppSpacing.md),
               Icon(
                 Icons.chevron_right,
                 size: AppSpacing.xl,

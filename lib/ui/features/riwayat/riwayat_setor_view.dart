@@ -140,26 +140,39 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
   }
 
   Widget _statusPill(String status) {
-    final bool isVerified = status == 'VERIFIED';
-    final bool isRejected = status == 'DITOLAK' || status == 'CANCELLED';
-    final Color backgroundColor = isVerified
-        ? appColor(AppColors.success)
-        : isRejected
-            ? appColor(AppColors.danger)
-            : appColor(AppColors.warning);
+    // Pill badge ber-tint: background berwarna soft, teks solid status.
+    final Color backgroundColor;
+    final Color textColor;
+    switch (status) {
+      case 'PENDING':
+        backgroundColor = appColor(AppColors.warningSoft);
+        textColor = appColor(AppColors.warning);
+      case 'VERIFIED':
+        backgroundColor = appColor(AppColors.success).withValues(alpha: 0.15);
+        textColor = appColor(AppColors.success);
+      case 'DITOLAK':
+        backgroundColor = appColor(AppColors.dangerSoft);
+        textColor = appColor(AppColors.danger);
+      default:
+        // CANCELLED (dan fallback) tanpa tint.
+        backgroundColor = appColor(AppColors.surface);
+        textColor = appColor(AppColors.textSecondary);
+    }
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
       decoration: BoxDecoration(
-        color: backgroundColor.withValues(alpha: 0.15),
+        color: backgroundColor,
         borderRadius: BorderRadius.circular(AppRadius.pill),
-        border: Border.all(color: backgroundColor),
       ),
       child: Text(
         _statusLabels[status] ?? status,
         style: TextStyle(
           fontSize: AppTypography.textXs,
           fontWeight: FontWeight.bold,
-          color: backgroundColor,
+          color: textColor,
         ),
       ),
     );
@@ -227,25 +240,17 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
   }
 
   Widget _filterChips() {
-    final List<Widget> chips = <Widget>[];
-    for (final String? option in _options) {
-      chips.add(
-        Padding(
-          padding: const EdgeInsets.only(right: AppSpacing.sm),
-          child: _filterChip(
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      children: [
+        for (final String? option in _options)
+          _filterChip(
             label: _optionLabels[option] ?? 'Semua',
             selected: _filter == option,
             onTap: () => setState(() => _filter = option),
           ),
-        ),
-      );
-    }
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-      child: Row(
-        children: chips,
-      ),
+      ],
     );
   }
 
@@ -259,7 +264,11 @@ class _RiwayatSetorViewState extends ConsumerState<RiwayatSetorView> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Flexible(
-                child: Text(transaction.code, style: _titleStyle(), overflow: TextOverflow.ellipsis),
+                child: Text(
+                  transaction.code,
+                  style: _titleStyle(),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               _statusPill(transaction.status),
             ],
