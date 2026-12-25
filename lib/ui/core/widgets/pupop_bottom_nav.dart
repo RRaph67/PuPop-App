@@ -10,7 +10,12 @@ class PupopBottomNav extends StatelessWidget {
     required this.onTap,
   });
 
-  static const List<String> labels = <String>['Beranda', 'Tukar', 'Riwayat', 'Profil'];
+  static const List<String> labels = <String>[
+    'Beranda',
+    'Tukar',
+    'Riwayat',
+    'Profil',
+  ];
 
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -57,7 +62,9 @@ class PupopBottomNav extends StatelessWidget {
                         labels[i],
                         style: TextStyle(
                           fontSize: AppTypography.textXs,
-                          fontWeight: i == currentIndex ? FontWeight.bold : FontWeight.w600,
+                          fontWeight: i == currentIndex
+                              ? FontWeight.bold
+                              : FontWeight.w600,
                           color: i == currentIndex
                               ? appColor(AppColors.primary)
                               : appColor(AppColors.textSecondary),

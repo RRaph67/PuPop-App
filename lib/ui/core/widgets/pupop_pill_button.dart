@@ -1,5 +1,5 @@
 // Widget tombol aksi berpill (.btn-pill di components.css).
-// Modifikasi: [full] (--full), [large] (--lg), [split] (space-between).
+// Varian: [full] (--full), [large] (--lg).
 import 'package:material_ui/material_ui.dart';
 import 'package:pupop/ui/core/theme/app_colors.dart';
 import 'package:pupop/ui/core/theme/app_spacing.dart';
@@ -13,36 +13,37 @@ class PupopPillButton extends StatelessWidget {
     this.onPressed,
     this.full = false,
     this.large = false,
-    this.split = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final bool full;
   final bool large;
-  final bool split;
 
   @override
   Widget build(BuildContext context) {
-    double fontSize;
-    FontWeight fontWeight;
-    EdgeInsetsGeometry padding;
+    final bool expand = full || large;
+    final double fontSize;
+    final FontWeight fontWeight;
+    final EdgeInsetsGeometry padding;
 
-    if (full || split) {
-      // --full / --split: font-size text-base, bold, padding 14px 20px.
+    if (expand) {
+      // --full / --lg: font-size text-base, bold.
       fontSize = AppTypography.textBase;
       fontWeight = FontWeight.bold;
-      padding = const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.md);
-    } else if (large) {
-      // --lg: font-size text-base, bold, padding 14px 22px.
-      fontSize = AppTypography.textBase;
-      fontWeight = FontWeight.bold;
-      padding = const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.md);
+      // --lg memakai padding 14px 22px; --full memakai padding 14px 20px.
+      padding = EdgeInsets.symmetric(
+        horizontal: full ? AppSpacing.xl : AppSpacing.xl + AppSpacing.xs,
+        vertical: AppSpacing.md,
+      );
     } else {
       // Base: font-size text-xs, semibold, padding 6px 14px.
       fontSize = AppTypography.textXs;
       fontWeight = FontWeight.w600;
-      padding = const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.xs);
+      padding = const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.xs,
+      );
     }
 
     return Material(
@@ -50,36 +51,22 @@ class PupopPillButton extends StatelessWidget {
       child: InkWell(
         onTap: onPressed,
         child: Container(
-          constraints:
-              (full || split) ? const BoxConstraints(minWidth: double.infinity) : null,
+          constraints: full
+              ? const BoxConstraints(minWidth: double.infinity)
+              : null,
           padding: padding,
           decoration: BoxDecoration(
             color: appColor(AppColors.primary),
             borderRadius: BorderRadius.circular(AppRadius.pill),
           ),
-          child: split
-              ? Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      label,
-                      style: TextStyle(
-                        fontSize: fontSize,
-                        fontWeight: fontWeight,
-                        color: appColor(AppColors.onPrimary),
-                      ),
-                    ),
-                  ],
-                )
-              : Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: fontSize,
-                    fontWeight: fontWeight,
-                    color: appColor(AppColors.onPrimary),
-                  ),
-                ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: fontSize,
+              fontWeight: fontWeight,
+              color: appColor(AppColors.onPrimary),
+            ),
+          ),
         ),
       ),
     );

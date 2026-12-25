@@ -5,10 +5,7 @@ import 'package:pupop/ui/core/theme/app_spacing.dart';
 import 'package:pupop/ui/core/theme/app_typography.dart';
 import 'package:pupop/ui/core/theme/app_radius.dart';
 
-enum PupopCalloutAccent {
-  info,
-  warning,
-}
+enum PupopCalloutAccent { info, warning }
 
 class PupopCallout extends StatelessWidget {
   const PupopCallout({
@@ -38,6 +35,7 @@ class PupopCallout extends StatelessWidget {
     }
 
     return Container(
+      margin: const EdgeInsets.only(top: AppSpacing.md),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.md,
@@ -57,6 +55,7 @@ class PupopCallout extends StatelessWidget {
               style: TextStyle(
                 fontSize: AppTypography.textXs,
                 color: iconColor,
+                height: 1.4,
               ),
             ),
           ),

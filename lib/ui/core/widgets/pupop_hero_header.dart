@@ -1,3 +1,6 @@
+// PupopHeroHeader: header utama berbentuk curva bawah (prototype .hero-header).
+// Menyediakan slot trailingAction (mis. tombol notifikasi + indikator unread)
+// dan mode compact (header ringkas untuk tab shell).
 import 'package:material_ui/material_ui.dart';
 import 'package:pupop/ui/core/config/constants.dart';
 
@@ -19,7 +22,9 @@ class PupopHeroHeader extends StatelessWidget {
       top: true,
       child: Container(
         width: double.infinity,
-        constraints: const BoxConstraints(minHeight: AppConstants.heroHeaderHeight),
+        constraints: const BoxConstraints(
+          minHeight: AppConstants.heroHeaderHeight,
+        ),
         padding: EdgeInsets.fromLTRB(
           AppSpacing.lg,
           AppSpacing.lg,

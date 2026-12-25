@@ -22,6 +22,7 @@ class RoleSegmentedControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: const EdgeInsets.only(bottom: AppSpacing.xl),
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
         color: appColor(AppColors.primaryTint),
@@ -76,7 +77,9 @@ class _RoleSegmentedTabButton extends StatelessWidget {
           style: TextStyle(
             fontSize: AppTypography.textSm,
             fontWeight: selected ? FontWeight.bold : FontWeight.w600,
-            color: selected ? appColor(AppColors.onPrimary) : appColor(AppColors.textPrimary),
+            color: selected
+                ? appColor(AppColors.onPrimary)
+                : appColor(AppColors.textPrimary),
           ),
         ),
       ),
