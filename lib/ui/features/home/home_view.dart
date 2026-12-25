@@ -543,7 +543,7 @@ class HomeView extends StatelessWidget {
                         ),
                         SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
-                          clipBehavior: Clip.none,
+                          clipBehavior: Clip.hardEdge,
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.lg,
                           ),
