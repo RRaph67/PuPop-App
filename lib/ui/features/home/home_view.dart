@@ -10,7 +10,7 @@ class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
   static const double _mediaMitraHeight = 98;
-  static const double _mediaProductHeight = 120;
+  static const double _mediaProductHeight = 96;
 
   static TextStyle _sectionTitleStyle() {
     return TextStyle(
@@ -274,6 +274,13 @@ class HomeView extends StatelessWidget {
     );
   }
 
+  static const int _maxDescChars = 30;
+
+  static String _truncateDesc(String desc) {
+    if (desc.length <= _maxDescChars) return desc;
+    return '${desc.substring(0, _maxDescChars)}...';
+  }
+
   static Widget _productCard({
     required String title,
     required String desc,
@@ -347,12 +354,7 @@ class HomeView extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  desc,
-                  style: _cardDescStyle(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                Text(_truncateDesc(desc), style: _cardDescStyle()),
                 const SizedBox(height: AppSpacing.md),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -505,7 +507,7 @@ class HomeView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        _sectionHeader('Aksi Cepat'),
+                        const SizedBox(height: AppSpacing.md),
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.lg,
@@ -533,7 +535,6 @@ class HomeView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.xl),
                         _sectionHeader(
                           'Lokasi Mitra',
                           actionLabel: 'Lihat semua',
@@ -568,7 +569,6 @@ class HomeView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.xl),
                         _sectionHeader(
                           'Tukar Poin',
                           actionLabel: 'Lihat semua',
@@ -617,7 +617,7 @@ class HomeView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.xxxl),
+                        const SizedBox(height: AppSpacing.sm),
                       ],
                     ),
                   ),
